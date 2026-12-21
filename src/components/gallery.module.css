@@ -1,0 +1,93 @@
+/* ---------- "Last year, the room lit up": the 2025 photo wall ---------- */
+.past {
+  position: relative;
+  overflow-x: clip; /* the tilted ribbon reaches past the edges */
+  padding-block: clamp(80px, 9vw, 136px) clamp(56px, 7vw, 96px);
+  background: var(--black);
+}
+
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 56px; }
+.title { font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.22; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); text-wrap: balance; }
+.title span { display: block; }
+.title em { display: block; font-style: normal; font-weight: 500; color: var(--gold-light); }
+.intro { max-width: 30em; margin-bottom: 0.6em; font-size: clamp(17px, 1.4vw, 19px); color: var(--text); text-wrap: pretty; }
+
+/* The stage spans the full width; prints are placed by percentage. */
+.stage { position: relative; width: 100%; height: clamp(700px, 62vw, 1000px); margin-top: clamp(40px, 5vw, 72px); }
+.spot { position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0; will-change: transform; }
+
+/* A print: photo on a coloured mat with a hairline, lifted off the wall. */
+.print {
+  display: block; width: 100%; padding: clamp(8px, 0.9vw, 14px); border: 0; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+.print img { display: block; width: 100%; height: auto; border-radius: 2px; outline: 1px solid rgba(0, 0, 0, 0.25); outline-offset: -1px; }
+.print:hover, .print:focus-visible { transform: rotate(calc(var(--tilt) * -1)) scale(1.05); box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.85), 0 10px 20px rgba(0, 0, 0, 0.5); }
+.spot:has(.print:hover), .spot:has(.print:focus-visible) { z-index: 20 !important; }
+.print:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+
+.gold { background: #d4ae62; box-shadow: inset 0 0 0 1px #f3d88f, 0 30px 60px -18px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45); }
+.wine { background: #7d2124; box-shadow: inset 0 0 0 1px #c8a45d, 0 30px 60px -18px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45); }
+.champagne { background: #f3e8cc; box-shadow: inset 0 0 0 1px #c8a45d, 0 30px 60px -18px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45); }
+.crimson { background: #b03a3f; box-shadow: inset 0 0 0 1px #f0b7a3, 0 30px 60px -18px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45); }
+.night { background: #0a0405; box-shadow: inset 0 0 0 2px #c8a45d, 0 30px 60px -18px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45); }
+
+/* Gallery label pinned to the corner of a print. */
+.label {
+  position: absolute; left: clamp(-10px, -0.8vw, -6px); bottom: clamp(-16px, -1.1vw, -10px);
+  padding: 7px 14px 8px; border-radius: 3px; background: var(--black); border: 1px solid var(--gold);
+  font-family: var(--font-heading); font-weight: 500; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.2; color: var(--gold-light);
+  transform: rotate(calc(var(--tilt) * -0.6)); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5); white-space: nowrap; pointer-events: none;
+}
+
+/* ---------- The ribbon: a tilted band of smaller prints that moves across the screen ---------- */
+.ribbonBand {
+  position: relative; margin: clamp(56px, 7vw, 96px) -4vw 0; padding: 26px 0;
+  transform: rotate(-3deg);
+  background: var(--wine);
+  border-block: 2px solid var(--gold);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+}
+.ribbon { display: flex; align-items: center; gap: 22px; width: max-content; margin: 0; padding: 0 0 0 22px; list-style: none; animation: drift 70s linear infinite; }
+.ribbonBand:hover .ribbon, .ribbonBand:focus-within .ribbon { animation-play-state: paused; }
+.ribbon li { flex: none; }
+.ribbon li:nth-child(odd) { transform: rotate(-2deg); }
+.ribbon li:nth-child(even) { transform: rotate(2.5deg) translateY(6px); }
+.ribbon button { display: block; padding: 8px; border: 0; border-radius: 4px; background: #f3e8cc; cursor: zoom-in; box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.7); transition: transform 0.35s var(--ease); }
+.ribbon button:hover, .ribbon button:focus-visible { transform: scale(1.08) rotate(0deg); }
+.ribbon button:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+.ribbon img { display: block; height: clamp(150px, 15vw, 210px); width: auto; border-radius: 2px; }
+.ribbon .tall img { height: clamp(190px, 19vw, 260px); }
+@keyframes drift { to { transform: translateX(-50%); } }
+.ribbonStill { animation: none; }
+.ribbonBand:has(.ribbonStill) { overflow-x: auto; transform: rotate(-1.5deg); }
+
+.credit { margin-top: clamp(48px, 6vw, 80px); font-size: 14.5px; color: var(--text-soft); }
+
+/* ---------- Viewer ---------- */
+.viewer { max-width: min(1100px, 94vw); max-height: 94vh; padding: 0; border: 0; background: transparent; color: var(--champagne); overflow: visible; }
+.viewer::backdrop { background: rgba(0, 0, 0, 0.92); }
+.viewer figure { margin: 0; }
+.viewer img { display: block; max-width: 100%; max-height: 78vh; width: auto; margin: 0 auto; padding: 10px; border-radius: 6px; background: #d4ae62; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.8); }
+.viewer figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); }
+.count { font-family: var(--font-body); font-style: normal; font-size: 13px; letter-spacing: 0.1em; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.viewerControls { display: flex; justify-content: center; gap: 12px; margin-top: 14px; }
+.viewerControls button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--black); color: var(--gold-light); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.viewerControls button:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+/* ---------- Phones: a staggered two-column wall ---------- */
+@media (max-width: 760px) {
+  .stage { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 26px 16px; height: auto; padding: 0 16px; }
+  .spot { position: relative; left: auto; top: auto; width: auto; }
+  .spot:nth-child(even) { margin-top: 28px; }
+  .tall { grid-row: span 2; }
+  .label { font-size: 13px; padding: 5px 10px 6px; white-space: normal; max-width: 92%; }
+  .ribbonBand { margin-inline: -8vw; padding: 18px 0; }
+  .ribbon { gap: 14px; animation-duration: 50s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print, .ribbon button { transition: none; }
+  .print:hover, .print:focus-visible { transform: none; }
+}

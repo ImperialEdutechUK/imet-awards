@@ -1,0 +1,152 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SiteBucket",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::imetgala-*",
+        "arn:aws:s3:::imetgala-*/*"
+      ]
+    },
+    {
+      "Sid": "ReadDeploymentAssets",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion",
+        "s3:GetBucketLocation",
+        "s3:ListBucket"
+      ],
+      "Resource": [
+        "arn:aws:s3:::cdk-imetgala-assets-174976254754-*",
+        "arn:aws:s3:::cdk-imetgala-assets-174976254754-*/*"
+      ]
+    },
+    {
+      "Sid": "CloudFrontAndCertificates",
+      "Effect": "Allow",
+      "Action": [
+        "cloudfront:*",
+        "acm:*"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "LambdaFunctions",
+      "Effect": "Allow",
+      "Action": "lambda:*",
+      "Resource": [
+        "arn:aws:lambda:*:174976254754:function:ImetGala-*",
+        "arn:aws:lambda:*:174976254754:layer:*"
+      ]
+    },
+    {
+      "Sid": "LambdaLayersNeedStar",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:PublishLayerVersion",
+        "lambda:GetLayerVersion",
+        "lambda:DeleteLayerVersion"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Table",
+      "Effect": "Allow",
+      "Action": "dynamodb:*",
+      "Resource": [
+        "arn:aws:dynamodb:*:174976254754:table/ImetGala-*"
+      ]
+    },
+    {
+      "Sid": "MailIdentity",
+      "Effect": "Allow",
+      "Action": "ses:*",
+      "Resource": [
+        "arn:aws:ses:*:174976254754:identity/awards.imet.lk",
+        "arn:aws:ses:*:174976254754:identity/gala.imperial.imet.lk"
+      ]
+    },
+    {
+      "Sid": "DnsRecordsInTheEventZoneOnly",
+      "Effect": "Allow",
+      "Action": [
+        "route53:ChangeResourceRecordSets",
+        "route53:ListResourceRecordSets",
+        "route53:GetHostedZone"
+      ],
+      "Resource": [
+        "arn:aws:route53:::hostedzone/__ZONE_ID__",
+        "arn:aws:route53:::hostedzone/__OLD_ZONE_ID__"
+      ]
+    },
+    {
+      "Sid": "DnsReadNeedsStar",
+      "Effect": "Allow",
+      "Action": [
+        "route53:GetChange",
+        "route53:ListHostedZones",
+        "route53:ListHostedZonesByName"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "HourlySchedule",
+      "Effect": "Allow",
+      "Action": "scheduler:*",
+      "Resource": [
+        "arn:aws:scheduler:*:174976254754:schedule/default/ImetGala-*"
+      ]
+    },
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": "logs:*",
+      "Resource": [
+        "arn:aws:logs:*:174976254754:log-group:ImetGala-*",
+        "arn:aws:logs:*:174976254754:log-group:/aws/lambda/ImetGala-*"
+      ]
+    },
+    {
+      "Sid": "ProjectRolesOnly",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:DeleteRole",
+        "iam:GetRole",
+        "iam:PassRole",
+        "iam:TagRole",
+        "iam:UntagRole",
+        "iam:PutRolePolicy",
+        "iam:GetRolePolicy",
+        "iam:DeleteRolePolicy",
+        "iam:ListRolePolicies",
+        "iam:AttachRolePolicy",
+        "iam:DetachRolePolicy",
+        "iam:ListAttachedRolePolicies",
+        "iam:UpdateAssumeRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::174976254754:role/ImetGala-*"
+    },
+    {
+      "Sid": "ProjectParameters",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetParameter",
+        "ssm:GetParameters",
+        "ssm:PutParameter",
+        "ssm:DeleteParameter",
+        "ssm:DeleteParameters",
+        "ssm:AddTagsToResource",
+        "ssm:ListTagsForResource"
+      ],
+      "Resource": [
+        "arn:aws:ssm:*:174976254754:parameter/imet-gala/*",
+        "arn:aws:ssm:*:174976254754:parameter/cdk/exports/ImetGala-*",
+        "arn:aws:ssm:*:174976254754:parameter/cdk-bootstrap/imetgala/*"
+      ]
+    }
+  ]
+}

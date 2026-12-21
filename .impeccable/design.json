@@ -1,0 +1,874 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T14:20:41.102Z",
+  "title": "Design System: Imperial Excellence Awards & Gala 2026",
+  "extensions": {
+    "colorMeta": {
+      "black": {
+        "role": "neutral",
+        "displayName": "Ground Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#0c0a08",
+          "#1d1912",
+          "#2a2418",
+          "#3d3220",
+          "#6b604c",
+          "#b8b0a0",
+          "#f2efe8"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "#e6e1d3",
+        "tonalRamp": [
+          "#26241f",
+          "#45423a",
+          "#66625a",
+          "#8a867b",
+          "#b0ab9f",
+          "#cdc8bb",
+          "#e6e1d3",
+          "#f5f3ec"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Reading Ivory",
+        "canonical": "rgba(230, 225, 211, 0.92)",
+        "tonalRamp": [
+          "rgba(230,225,211,0.15)",
+          "rgba(230,225,211,0.3)",
+          "rgba(230,225,211,0.45)",
+          "rgba(230,225,211,0.6)",
+          "rgba(230,225,211,0.72)",
+          "rgba(230,225,211,0.82)",
+          "rgba(230,225,211,0.92)",
+          "rgba(230,225,211,1)"
+        ]
+      },
+      "text-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ivory",
+        "canonical": "rgba(230, 225, 211, 0.72)",
+        "tonalRamp": [
+          "rgba(230,225,211,0.15)",
+          "rgba(230,225,211,0.3)",
+          "rgba(230,225,211,0.45)",
+          "rgba(230,225,211,0.6)",
+          "rgba(230,225,211,0.72)",
+          "rgba(230,225,211,0.82)",
+          "rgba(230,225,211,0.92)",
+          "rgba(230,225,211,1)"
+        ]
+      },
+      "champagne": {
+        "role": "neutral",
+        "displayName": "Champagne",
+        "canonical": "#dccfa8",
+        "tonalRamp": [
+          "#2a261a",
+          "#48412e",
+          "#6a6046",
+          "#90845f",
+          "#b8aa80",
+          "#dccfa8",
+          "#e9e0c4",
+          "#f6f2e4"
+        ]
+      },
+      "champagne-dusk": {
+        "role": "neutral",
+        "displayName": "Champagne Dusk",
+        "canonical": "#d4c8a5",
+        "tonalRamp": [
+          "#29261c",
+          "#46412f",
+          "#676046",
+          "#8d8460",
+          "#b3a882",
+          "#d4c8a5",
+          "#e4dcc3",
+          "#f4f0e4"
+        ]
+      },
+      "brass-note": {
+        "role": "neutral",
+        "displayName": "Brass Note",
+        "canonical": "#a89470",
+        "tonalRamp": [
+          "#26211a",
+          "#433a2c",
+          "#625540",
+          "#857356",
+          "#a89470",
+          "#c0b092",
+          "#d8cdb6",
+          "#f0eadf"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Ballroom Gold",
+        "canonical": "#c9a55f",
+        "tonalRamp": [
+          "#2b2213",
+          "#46371f",
+          "#66502d",
+          "#8c6f3f",
+          "#c9a55f",
+          "#d6bb7c",
+          "#e6cd8c",
+          "#f6eedb"
+        ]
+      },
+      "gold-soft": {
+        "role": "primary",
+        "displayName": "Soft Gold",
+        "canonical": "#d6bb7c",
+        "tonalRamp": [
+          "#2b2213",
+          "#46371f",
+          "#66502d",
+          "#8c6f3f",
+          "#c9a55f",
+          "#d6bb7c",
+          "#e6cd8c",
+          "#f6eedb"
+        ]
+      },
+      "gold-light": {
+        "role": "primary",
+        "displayName": "Lit Gold",
+        "canonical": "#e6cd8c",
+        "tonalRamp": [
+          "#2b2213",
+          "#46371f",
+          "#66502d",
+          "#8c6f3f",
+          "#c9a55f",
+          "#d6bb7c",
+          "#e6cd8c",
+          "#f6eedb"
+        ]
+      },
+      "foil-ink": {
+        "role": "neutral",
+        "displayName": "Foil Ink",
+        "canonical": "#0b0906",
+        "tonalRamp": [
+          "#0b0906",
+          "#1d1912",
+          "#2a2418",
+          "#3d3220",
+          "#6b604c",
+          "#9a9080",
+          "#c8c1b4",
+          "#f2efe8"
+        ]
+      },
+      "line": {
+        "role": "primary",
+        "displayName": "Gold Line",
+        "canonical": "rgba(201, 165, 95, 0.24)",
+        "tonalRamp": [
+          "rgba(201,165,95,0.08)",
+          "rgba(201,165,95,0.16)",
+          "rgba(201,165,95,0.24)",
+          "rgba(201,165,95,0.35)",
+          "rgba(201,165,95,0.45)",
+          "rgba(201,165,95,0.55)",
+          "rgba(201,165,95,0.75)",
+          "rgba(201,165,95,1)"
+        ]
+      },
+      "line-strong": {
+        "role": "primary",
+        "displayName": "Strong Gold Line",
+        "canonical": "rgba(201, 165, 95, 0.55)",
+        "tonalRamp": [
+          "rgba(201,165,95,0.08)",
+          "rgba(201,165,95,0.16)",
+          "rgba(201,165,95,0.24)",
+          "rgba(201,165,95,0.35)",
+          "rgba(201,165,95,0.45)",
+          "rgba(201,165,95,0.55)",
+          "rgba(201,165,95,0.75)",
+          "rgba(201,165,95,1)"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "iMET Coral",
+        "canonical": "#ef4a4b",
+        "tonalRamp": [
+          "#3d0f0f",
+          "#661a1a",
+          "#922525",
+          "#c23434",
+          "#ef4a4b",
+          "#f47a7a",
+          "#f8a9a9",
+          "#fcdcdc"
+        ]
+      },
+      "burgundy": {
+        "role": "secondary",
+        "displayName": "Burgundy",
+        "canonical": "#4a0f17",
+        "tonalRamp": [
+          "#1a0508",
+          "#2e0a0f",
+          "#4a0f17",
+          "#7d1a26",
+          "#a32a3a",
+          "#c95a68",
+          "#e09aa3",
+          "#f5dade"
+        ]
+      },
+      "wine": {
+        "role": "secondary",
+        "displayName": "Wine",
+        "canonical": "#7d1a26",
+        "tonalRamp": [
+          "#1a0508",
+          "#2e0a0f",
+          "#4a0f17",
+          "#7d1a26",
+          "#a32a3a",
+          "#c95a68",
+          "#e09aa3",
+          "#f5dade"
+        ]
+      },
+      "crimson": {
+        "role": "secondary",
+        "displayName": "Crimson",
+        "canonical": "#a32a3a",
+        "tonalRamp": [
+          "#1a0508",
+          "#2e0a0f",
+          "#4a0f17",
+          "#7d1a26",
+          "#a32a3a",
+          "#c95a68",
+          "#e09aa3",
+          "#f5dade"
+        ]
+      },
+      "glint-warm": {
+        "role": "tertiary",
+        "displayName": "Glint Warm",
+        "canonical": "rgba(255, 236, 190, 0.2)",
+        "tonalRamp": [
+          "rgba(255,236,190,0.08)",
+          "rgba(255,236,190,0.16)",
+          "rgba(255,236,190,0.24)",
+          "rgba(255,236,190,0.35)",
+          "rgba(255,236,190,0.5)",
+          "rgba(255,236,190,0.65)",
+          "rgba(255,236,190,0.8)",
+          "rgba(255,236,190,1)"
+        ]
+      },
+      "glint-white": {
+        "role": "tertiary",
+        "displayName": "Glint White",
+        "canonical": "rgba(255, 250, 235, 0.32)",
+        "tonalRamp": [
+          "rgba(255,250,235,0.08)",
+          "rgba(255,250,235,0.16)",
+          "rgba(255,250,235,0.24)",
+          "rgba(255,250,235,0.35)",
+          "rgba(255,250,235,0.5)",
+          "rgba(255,250,235,0.65)",
+          "rgba(255,250,235,0.8)",
+          "rgba(255,250,235,1)"
+        ]
+      },
+      "flare-white": {
+        "role": "tertiary",
+        "displayName": "Flare White",
+        "canonical": "rgba(255, 244, 214, 0.75)",
+        "tonalRamp": [
+          "rgba(255,244,214,0.08)",
+          "rgba(255,244,214,0.16)",
+          "rgba(255,244,214,0.24)",
+          "rgba(255,244,214,0.35)",
+          "rgba(255,244,214,0.5)",
+          "rgba(255,244,214,0.65)",
+          "rgba(255,244,214,0.8)",
+          "rgba(255,244,214,1)"
+        ]
+      },
+      "flare-gold": {
+        "role": "tertiary",
+        "displayName": "Flare Gold",
+        "canonical": "rgba(230, 205, 140, 0.25)",
+        "tonalRamp": [
+          "rgba(230,205,140,0.08)",
+          "rgba(230,205,140,0.16)",
+          "rgba(230,205,140,0.24)",
+          "rgba(230,205,140,0.35)",
+          "rgba(230,205,140,0.5)",
+          "rgba(230,205,140,0.65)",
+          "rgba(230,205,140,0.8)",
+          "rgba(230,205,140,1)"
+        ]
+      },
+      "qr-white": {
+        "role": "neutral",
+        "displayName": "QR White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#474747",
+          "#6b6b6b",
+          "#919191",
+          "#b5b5b5",
+          "#d4d4d4",
+          "#ededed",
+          "#ffffff"
+        ]
+      },
+      "mat-gold": {
+        "role": "exception",
+        "displayName": "Mat Gold",
+        "canonical": "#d4ae62",
+        "tonalRamp": [
+          "#2c2312",
+          "#4a3b1d",
+          "#6c5629",
+          "#937437",
+          "#d4ae62",
+          "#e0c27f",
+          "#ecd7a4",
+          "#f8f0dc"
+        ],
+        "scope": "Past-gala photographs only (client-chosen exception)."
+      },
+      "mat-wine": {
+        "role": "exception",
+        "displayName": "Mat Wine",
+        "canonical": "#7d2124",
+        "tonalRamp": [
+          "#1f0809",
+          "#3a0f11",
+          "#5a181a",
+          "#7d2124",
+          "#a3383b",
+          "#c66a6c",
+          "#e2a6a7",
+          "#f6dfdf"
+        ],
+        "scope": "Past-gala photographs only (client-chosen exception)."
+      },
+      "mat-champagne": {
+        "role": "exception",
+        "displayName": "Mat Champagne",
+        "canonical": "#f3e8cc",
+        "tonalRamp": [
+          "#2d2a20",
+          "#4d473a",
+          "#716957",
+          "#988e77",
+          "#c2b79a",
+          "#ddd2b5",
+          "#f3e8cc",
+          "#faf5e8"
+        ],
+        "scope": "Past-gala photographs only (client-chosen exception)."
+      },
+      "mat-crimson": {
+        "role": "exception",
+        "displayName": "Mat Crimson",
+        "canonical": "#b03a3f",
+        "tonalRamp": [
+          "#250b0c",
+          "#441516",
+          "#6b2224",
+          "#8f2e32",
+          "#b03a3f",
+          "#cc676b",
+          "#e3a3a6",
+          "#f7dcdd"
+        ],
+        "scope": "Past-gala photographs only (client-chosen exception)."
+      },
+      "mat-night": {
+        "role": "exception",
+        "displayName": "Mat Night",
+        "canonical": "#0a0405",
+        "tonalRamp": [
+          "#0a0405",
+          "#1f1213",
+          "#3a2a2b",
+          "#5a4849",
+          "#7d6a6b",
+          "#a69596",
+          "#cdc2c3",
+          "#f2eded"
+        ],
+        "scope": "Past-gala photographs only (client-chosen exception)."
+      },
+      "mat-line-pale-gold": {
+        "role": "exception",
+        "displayName": "Mat Hairline Pale Gold",
+        "canonical": "#f3d88f",
+        "tonalRamp": [
+          "#2e2614",
+          "#4d4122",
+          "#726134",
+          "#9a844a",
+          "#c7ac68",
+          "#e3c77c",
+          "#f3d88f",
+          "#fbf1d6"
+        ],
+        "scope": "Past-gala photographs only (client-chosen exception)."
+      },
+      "mat-line-gold": {
+        "role": "exception",
+        "displayName": "Mat Hairline Gold",
+        "canonical": "#c8a45d",
+        "tonalRamp": [
+          "#2b2213",
+          "#46371f",
+          "#66502d",
+          "#8c6f3f",
+          "#c8a45d",
+          "#d6bb7c",
+          "#e6cd8c",
+          "#f6eedb"
+        ],
+        "scope": "Past-gala photographs only (client-chosen exception)."
+      },
+      "mat-line-blush": {
+        "role": "exception",
+        "displayName": "Mat Hairline Blush",
+        "canonical": "#f0b7a3",
+        "tonalRamp": [
+          "#2e1611",
+          "#4f271f",
+          "#753d31",
+          "#9c5746",
+          "#c77e69",
+          "#e09c87",
+          "#f0b7a3",
+          "#fbe5dc"
+        ],
+        "scope": "Past-gala photographs only (client-chosen exception)."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "EXCELLENCE in foil, inside the Lockup only; sized from the --lk capital unit."
+      },
+      "display-light": {
+        "displayName": "Display Light",
+        "purpose": "IMPERIAL above EXCELLENCE in a paler foil."
+      },
+      "signage": {
+        "displayName": "Signage",
+        "purpose": "The closing day in foil."
+      },
+      "sign-name": {
+        "displayName": "Sign Name",
+        "purpose": "The ballroom name on the route sign, in foil."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles in champagne, including the gallery title."
+      },
+      "date-line": {
+        "displayName": "Date Line",
+        "purpose": "The date under the closing day, in ivory."
+      },
+      "portal-title": {
+        "displayName": "Portal Title",
+        "purpose": "The h1 of the invite and ticket pages, in champagne."
+      },
+      "guest-name": {
+        "displayName": "Guest Name",
+        "purpose": "The guest's name under the portal title, in ivory."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Countdown units in lit gold, tabular."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The countdown's message once the doors open, in lit gold."
+      },
+      "venue-line": {
+        "displayName": "Venue Line",
+        "purpose": "The place line on the intro curtain, in ivory."
+      },
+      "headline-small": {
+        "displayName": "Headline Small",
+        "purpose": "Portal error titles."
+      },
+      "welcome": {
+        "displayName": "Welcome",
+        "purpose": "The welcome line on the intro curtain, in champagne."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Fact values and route steps, in ivory."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "First paragraph of a section; also winner names."
+      },
+      "value": {
+        "displayName": "Value",
+        "purpose": "Values in the portal's info row."
+      },
+      "step-body": {
+        "displayName": "Step Body",
+        "purpose": "The programme steps' text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, about 38em measure; portal status lines."
+      },
+      "intro": {
+        "displayName": "Intro",
+        "purpose": "The gallery's introduction."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Detail lines, countdown caption, department, portal messages."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Quiet links, notes, winner departments; 15.5px under the QR pass."
+      },
+      "footnote": {
+        "displayName": "Footnote",
+        "purpose": "Footer and photo credit."
+      },
+      "award-name": {
+        "displayName": "Award Name",
+        "purpose": "The 19 awards, in champagne capitals."
+      },
+      "sign-level": {
+        "displayName": "Sign Level",
+        "purpose": "The level on the route sign, in ivory capitals."
+      },
+      "fact-line": {
+        "displayName": "Fact Line",
+        "purpose": "Date and venue lines in the hero and close; the curtain uses clamp(12px, 1vw, 14px) and clamp(11px, 1vw, 13px)."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Tracked capitals on every button; also awards heading and programme step heads."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Gold tracked capitals for DATE, TIME, VENUE, short headings, the viewer caption."
+      },
+      "label-small": {
+        "displayName": "Label Small",
+        "purpose": "Nav, header CTA, header event name, footer brand, portal info labels."
+      },
+      "label-micro": {
+        "displayName": "Label Micro",
+        "purpose": "Countdown units, header sub-line, small-phone CTA."
+      },
+      "print-caption": {
+        "displayName": "Print Caption",
+        "purpose": "Boxed labels pinned to the 2025 prints, lit gold, mixed case; 13px on phones. Past-gala exception."
+      }
+    },
+    "foil": {
+      "value": "linear-gradient(180deg, #f0dc9e 0%, #d9ba6f 38%, #b89040 62%, #e2c57f 100%)",
+      "purpose": "Lockup, year tag, gold button, ballroom sign name, closing day. Nowhere else."
+    },
+    "shadows": [
+      {
+        "name": "print-rest",
+        "value": "0 30px 60px -18px rgba(0, 0, 0, 0.75), 0 6px 14px rgba(0, 0, 0, 0.45)",
+        "purpose": "Resting past-gala print, with its mat's inset hairline. Exception scope only."
+      },
+      {
+        "name": "print-lift",
+        "value": "0 40px 80px -20px rgba(0, 0, 0, 0.85), 0 10px 20px rgba(0, 0, 0, 0.5)",
+        "purpose": "Past-gala print on hover or focus."
+      },
+      {
+        "name": "print-label",
+        "value": "0 8px 18px rgba(0, 0, 0, 0.5)",
+        "purpose": "Label pinned to a print."
+      },
+      {
+        "name": "ribbon-band",
+        "value": "0 30px 60px -20px rgba(0, 0, 0, 0.7)",
+        "purpose": "The wine ribbon band."
+      },
+      {
+        "name": "ribbon-print",
+        "value": "0 14px 28px -10px rgba(0, 0, 0, 0.7)",
+        "purpose": "A print in the ribbon."
+      },
+      {
+        "name": "viewer-image",
+        "value": "0 40px 90px rgba(0, 0, 0, 0.8)",
+        "purpose": "Image in the full-screen viewer."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every entrance, underline draw and press; the house curve."
+      },
+      {
+        "name": "curtain-fade",
+        "value": "opacity 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.55s",
+        "purpose": "The crystal intro fading after the guest's click."
+      },
+      {
+        "name": "crystal-light-up",
+        "value": "2.2s to 2.4s, scale 1.06 to 1, brightness 0.4 to 1",
+        "purpose": "Crystal clusters lighting up on reveal."
+      },
+      {
+        "name": "glint",
+        "value": "9s cubic-bezier(0.45, 0, 0.2, 1) 2.6s infinite",
+        "purpose": "A band of light crossing the hero crystals."
+      },
+      {
+        "name": "rise",
+        "value": "0.7s to 1.2s, translateY 14 to 18px, stagger 0.11s",
+        "purpose": "Text entering after the curtain."
+      },
+      {
+        "name": "hover",
+        "value": "0.2s to 0.25s ease on colour, border and background",
+        "purpose": "Buttons, links, nav."
+      },
+      {
+        "name": "ribbon-drift",
+        "value": "70s linear infinite (50s on phones)",
+        "purpose": "The tilted wine ribbon of 2025 prints; paused on hover and focus; still (hand-scrolled at -1.5deg) on phones and reduced motion, decided after mount."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition 0.001ms; intro curtain hidden",
+        "purpose": "prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "print-scroll-drift",
+        "value": "scroll-linked: y from drift*90px to drift*-90px; rotate from tilt*1.7 through tilt to tilt*0.6",
+        "purpose": "Past-gala prints drift at their own parallax speed and settle as the wall scrolls; still on phones and reduced motion."
+      },
+      {
+        "name": "print-hover",
+        "value": "transform 0.45s var(--ease): rotate(-tilt) scale(1.05)",
+        "purpose": "A past-gala print turning upright and lifting."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop-narrow",
+        "value": "1024px"
+      },
+      {
+        "name": "nav",
+        "value": "960px"
+      },
+      {
+        "name": "tablet",
+        "value": "860px"
+      },
+      {
+        "name": "gallery",
+        "value": "760px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "phone-small",
+        "value": "520px"
+      }
+    ],
+    "lines": [
+      {
+        "name": "mat-hairline",
+        "value": "inset 0 0 0 1px <mat line colour> (2px on night)",
+        "purpose": "Hairline inside each past-gala mat."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gold Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one foil parallelogram per view, for the main action.",
+      "html": "<button class=\"ds-btn ds-btn-gold\">Open your invitation</button>",
+      "css": ".ds-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 32px; border: 1px solid rgba(201,165,95,0.55); border-radius: 0; background: transparent; font-family: 'Jost Variable','Jost','Century Gothic','Avenir Next',Futura,sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.2; cursor: pointer; transition: color .25s ease, border-color .25s ease, background .25s ease, transform .3s cubic-bezier(0.16,1,0.3,1); } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 1px solid #e6cd8c; outline-offset: 4px; } .ds-btn-gold { border-color: transparent; color: #0b0906; } .ds-btn-gold::before { content: ''; position: absolute; inset: 0 -4px; z-index: -1; background: linear-gradient(180deg, #f0dc9e 0%, #d9ba6f 38%, #b89040 62%, #e2c57f 100%); transform: skewX(-14deg); transition: filter .25s ease; } .ds-btn-gold:hover::before { filter: brightness(1.1); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions such as Add to calendar.",
+      "html": "<button class=\"ds-btn-ghost\">Add to calendar</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 32px; border: 1px solid rgba(201,165,95,0.55); border-radius: 0; background: transparent; color: #e6cd8c; font-family: 'Jost Variable','Jost','Century Gothic','Avenir Next',Futura,sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.2; cursor: pointer; transition: color .25s ease, border-color .25s ease, background .25s ease, transform .3s cubic-bezier(0.16,1,0.3,1); } .ds-btn-ghost:hover { border-color: #e6cd8c; color: #e6e1d3; background: rgba(201,165,95,0.08); } .ds-btn-ghost:active { transform: scale(0.98); } .ds-btn-ghost:focus-visible { outline: 1px solid #e6cd8c; outline-offset: 4px; }"
+    },
+    {
+      "name": "Wine Button",
+      "kind": "button",
+      "refersTo": "button-wine",
+      "description": "Staff-only save action.",
+      "html": "<button class=\"ds-btn-wine\">Save winners</button>",
+      "css": ".ds-btn-wine { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 32px; border: 1px solid #7d1a26; border-radius: 0; background: #4a0f17; color: #e6e1d3; font-family: 'Jost Variable','Jost','Century Gothic','Avenir Next',Futura,sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; transition: background .25s ease; } .ds-btn-wine:hover { background: #7d1a26; } .ds-btn-wine:active { transform: scale(0.98); } .ds-btn-wine:focus-visible { outline: 1px solid #e6cd8c; outline-offset: 4px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "header-cta",
+      "description": "Tracked capital links with a drawn gold underline, and the outlined CTA.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#details\">Details</a><a href=\"#route\">Route</a><a href=\"#awards\">Awards</a><a class=\"ds-cta\" href=\"#\">Your invitation</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 28px; padding: 22px 24px; background: rgba(0,0,0,0.9); border-bottom: 1px solid rgba(201,165,95,0.24); font-family: 'Jost Variable','Jost','Century Gothic',sans-serif; } .ds-nav a { position: relative; padding: 8px 2px; font-size: 12px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(230,225,211,0.92); text-decoration: none; transition: color .2s; } .ds-nav a:not(.ds-cta)::after { content: ''; position: absolute; left: 0; right: 0.26em; bottom: 2px; height: 1px; background: #c9a55f; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(0.16,1,0.3,1); } .ds-nav a:hover, .ds-nav a:focus-visible { color: #e6cd8c; } .ds-nav a:hover::after, .ds-nav a:focus-visible::after { transform: scaleX(1); } .ds-nav .ds-cta { margin-left: auto; padding: 11px 20px; border: 1px solid #c9a55f; color: #e6cd8c; letter-spacing: 0.24em; transition: background .25s, color .25s; } .ds-nav .ds-cta:hover { background: #c9a55f; color: #000; } .ds-nav .ds-cta:active { transform: scale(0.98); } .ds-nav a:focus-visible { outline: 1px solid #e6cd8c; outline-offset: 4px; }"
+    },
+    {
+      "name": "Lockup with Year Tag",
+      "kind": "custom",
+      "refersTo": "year-tag",
+      "description": "IMPERIAL / EXCELLENCE / AWARDS & GALA with the slanted foil 2026 tag, from one capital unit.",
+      "html": "<p class=\"ds-lockup\" style=\"--lk: 34px\" aria-label=\"Imperial Excellence Awards & Gala 2026\"><span class=\"ds-top\">Imperial</span><span class=\"ds-main\">Excellence</span><span class=\"ds-sub-row\"><span class=\"ds-sub\">Awards &amp; Gala</span><span class=\"ds-year\"><span>2026</span></span></span></p>",
+      "css": ".ds-lockup { display: flex; flex-direction: column; align-items: flex-start; margin: 0; padding: 24px; background: #000; font-family: 'Jost Variable','Jost','Century Gothic','Avenir Next',Futura,sans-serif; line-height: 1; text-transform: uppercase; } .ds-lockup > span { display: block; } .ds-top, .ds-main { font-size: calc(var(--lk) * 1.42); line-height: 1.02; background: linear-gradient(180deg, #f0dc9e 0%, #d9ba6f 38%, #b89040 62%, #e2c57f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; } .ds-top { font-weight: 300; letter-spacing: 0.12em; background-image: linear-gradient(180deg, #f2e2ad 0%, #d6bd7e 55%, #b99a55 100%); } .ds-main { margin-top: 0.12em; font-weight: 600; letter-spacing: 0.135em; } .ds-sub-row { display: flex !important; align-items: center; gap: 0.9em; margin-top: calc(var(--lk) * 0.42); font-size: calc(var(--lk) * 0.34); } .ds-sub { font-weight: 400; letter-spacing: 0.62em; color: #e6e1d3; white-space: nowrap; } .ds-year { position: relative; isolation: isolate; display: inline-block; padding: 0.42em 0.95em; margin-left: -0.3em; font-weight: 600; letter-spacing: 0.26em; color: #0b0906; } .ds-year::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #f0dc9e 0%, #d9ba6f 38%, #b89040 62%, #e2c57f 100%); transform: skewX(-18deg); } .ds-year > span { margin-right: -0.26em; }"
+    },
+    {
+      "name": "Detail Row",
+      "kind": "card",
+      "refersTo": "caps-label",
+      "description": "The invitation's labelled row: line icon, gold caps label, ivory value, soft detail.",
+      "html": "<div class=\"ds-fact\"><svg class=\"ds-icon\" width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2.5\"/></svg><div><div class=\"ds-caps\">Time</div><div class=\"ds-value\">6.30 pm to 11.30 pm</div><div class=\"ds-detail\">Sri Lanka time</div></div></div>",
+      "css": ".ds-fact { display: flex; gap: 20px; align-items: flex-start; padding: 44px 24px 24px; background: #000 linear-gradient(90deg, #c9a55f 0%, rgba(201,165,95,0.35) 55%, transparent 100%) top left / 100% 1px no-repeat; font-family: 'Jost Variable','Jost','Century Gothic','Avenir Next',sans-serif; } .ds-icon { flex: none; margin-top: 1px; fill: none; stroke: #c9a55f; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; } .ds-caps { font-weight: 500; font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase; color: #c9a55f; } .ds-value { margin-top: 10px; font-size: 24px; line-height: 1.3; color: #e6e1d3; } .ds-detail { margin-top: 6px; font-size: 16px; color: rgba(230,225,211,0.72); }"
+    },
+    {
+      "name": "Route Step",
+      "kind": "custom",
+      "refersTo": "icon-ring",
+      "description": "A 64px gold ring with a line icon, beside an ivory step and champagne detail.",
+      "html": "<div class=\"ds-step\"><span class=\"ds-ring\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5.5 3.5h13v17h-13zM12 3.5v17M8.75 10.5l-1.5-2-1.5 2M15.25 13.5l1.5 2 1.5-2\"/></svg></span><div><div class=\"ds-step-title\">Take the lifts to Level 22</div><div class=\"ds-step-detail\">Reception is to your left.</div></div></div>",
+      "css": ".ds-step { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 28px; align-items: center; padding: 24px; background: #000; font-family: 'Jost Variable','Jost','Century Gothic','Avenir Next',sans-serif; } .ds-ring { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid #c9a55f; border-radius: 50%; background: #000; } .ds-ring svg { fill: none; stroke: #c9a55f; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; } .ds-step-title { font-size: 24px; line-height: 1.3; color: #e6e1d3; } .ds-step-detail { margin-top: 4px; font-size: 16px; color: #dccfa8; opacity: 0.85; }"
+    },
+    {
+      "name": "Countdown",
+      "kind": "custom",
+      "description": "Tabular light numerals in lit gold divided by gold hairlines.",
+      "html": "<div class=\"ds-count\"><div class=\"ds-unit\"><strong>22</strong><span>Days</span></div><div class=\"ds-unit\"><strong>04</strong><span>Hours</span></div><div class=\"ds-unit\"><strong>17</strong><span>Minutes</span></div></div>",
+      "css": ".ds-count { display: flex; padding: 30px 0; background: #000; border-block: 1px solid rgba(201,165,95,0.24); font-family: 'Jost Variable','Jost','Century Gothic',sans-serif; } .ds-unit { min-width: 96px; padding-inline: 14px; text-align: center; } .ds-unit + .ds-unit { border-left: 1px solid rgba(201,165,95,0.24); } .ds-unit strong { display: block; font-weight: 300; font-size: 52px; line-height: 1.05; letter-spacing: 0.02em; color: #e6cd8c; font-variant-numeric: tabular-nums lining-nums; } .ds-unit span { display: block; margin-top: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #c9a55f; }"
+    },
+    {
+      "name": "Past-Gala Print",
+      "kind": "card",
+      "description": "Client-chosen exception: a 2025 photograph on a coloured, tilted mat with soft corners, a drop shadow and a pinned counter-rotated label.",
+      "html": "<figure class=\"ds-spot\" style=\"--tilt: -3deg\"><button class=\"ds-print ds-mat-wine\"><span class=\"ds-photo\"></span></button><figcaption class=\"ds-label\">The 2025 winners</figcaption></figure>",
+      "css": ".ds-spot { position: relative; width: 260px; margin: 32px; transform: rotate(var(--tilt)); } .ds-print { display: block; width: 100%; padding: 12px; border: 0; border-radius: 6px; cursor: zoom-in; transition: transform .45s cubic-bezier(0.16,1,0.3,1), box-shadow .45s cubic-bezier(0.16,1,0.3,1); } .ds-mat-wine { background: #7d2124; box-shadow: inset 0 0 0 1px #c8a45d, 0 30px 60px -18px rgba(0,0,0,0.75), 0 6px 14px rgba(0,0,0,0.45); } .ds-print:hover, .ds-print:focus-visible { transform: rotate(calc(var(--tilt) * -1)) scale(1.05); box-shadow: inset 0 0 0 1px #c8a45d, 0 40px 80px -20px rgba(0,0,0,0.85), 0 10px 20px rgba(0,0,0,0.5); } .ds-print:focus-visible { outline: 3px solid #e6cd8c; outline-offset: 4px; } .ds-print:active { transform: rotate(calc(var(--tilt) * -1)) scale(1.02); } .ds-photo { display: block; aspect-ratio: 4 / 3; border-radius: 2px; background: linear-gradient(135deg, #2a2418, #6b604c); } .ds-label { position: absolute; left: -8px; bottom: -12px; padding: 7px 14px 8px; border-radius: 3px; background: #000; border: 1px solid #c9a55f; font-family: 'Jost Variable','Jost','Century Gothic',sans-serif; font-weight: 500; font-size: 15px; line-height: 1.2; color: #e6cd8c; transform: rotate(calc(var(--tilt) * -0.6)); box-shadow: 0 8px 18px rgba(0,0,0,0.5); white-space: nowrap; }",
+      "refersTo": "gallery-print"
+    },
+    {
+      "name": "Staff Field",
+      "kind": "input",
+      "refersTo": "staff-field",
+      "description": "Staff and survey text input with the 2px hairline radius.",
+      "html": "<label class=\"ds-field\"><span>Guest name</span><input type=\"text\" placeholder=\"Search the guest list\"></label>",
+      "css": ".ds-field { display: grid; gap: 8px; padding: 20px; background: #000; font-family: 'Jost Variable','Jost','Century Gothic',sans-serif; } .ds-field span { font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #c9a55f; } .ds-field input { width: 100%; padding: 14px 16px; border: 1px solid rgba(201,165,95,0.55); border-radius: 2px; background: #000; color: #dccfa8; font: inherit; font-size: 16px; transition: border-color .2s; } .ds-field input:hover { border-color: #c9a55f; } .ds-field input:focus-visible { outline: 1px solid #e6cd8c; outline-offset: 4px; border-color: #e6cd8c; }"
+    },
+    {
+      "name": "Past-Gala Ribbon",
+      "kind": "custom",
+      "refersTo": "ribbon-band",
+      "description": "Client-chosen exception: a tilted wine band between gold borders carrying champagne-matted prints that drift sideways.",
+      "html": "<div class=\"ds-band\"><ul class=\"ds-ribbon\"><li><button class=\"ds-rprint\"><span></span></button></li><li><button class=\"ds-rprint\"><span></span></button></li><li><button class=\"ds-rprint\"><span></span></button></li></ul></div>",
+      "css": ".ds-band { margin: 40px -20px; padding: 26px 0; transform: rotate(-3deg); background: #7d1a26; border-block: 2px solid #c9a55f; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7); overflow: hidden; } .ds-ribbon { display: flex; gap: 22px; margin: 0; padding: 0 0 0 22px; list-style: none; } .ds-ribbon li:nth-child(odd) { transform: rotate(-2deg); } .ds-ribbon li:nth-child(even) { transform: rotate(2.5deg) translateY(6px); } .ds-rprint { display: block; padding: 8px; border: 0; border-radius: 4px; background: #f3e8cc; cursor: zoom-in; box-shadow: 0 14px 28px -10px rgba(0,0,0,0.7); transition: transform .35s cubic-bezier(0.16,1,0.3,1); } .ds-rprint span { display: block; width: 140px; height: 150px; border-radius: 2px; background: linear-gradient(135deg, #2a2418, #6b604c); } .ds-rprint:hover, .ds-rprint:focus-visible { transform: scale(1.08) rotate(0deg); } .ds-rprint:focus-visible { outline: 3px solid #e6cd8c; outline-offset: 3px; } .ds-rprint:active { transform: scale(1.03); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The LED Wall at Hand Size",
+    "overview": "Every guest-facing screen is a piece of the ballroom's own signage, scaled to a phone: cut crystal on pure black, clean gold capitals in Jost, the same lockup the room will carry on the night. The site does not decorate the event; it is the event's artwork, so a guest who opens it at their desk in December recognises the LED wall in January. The Crystal artwork (Look 3 of 4) is the source; where the build departs from it, the build is what this file records.\n\nBlack is the ground, never a surface laid on something else. Photographic crystal clusters with ruby stones bleed in from one edge and fade out under feathered masks, at full strength, never dimmed; nothing sits in a box. Text is organised by gold hairlines and tracked capitals the way the invitation sets DATE, TIME and VENUE, and the gold foil gradient is rationed to the few words the room itself sets in foil. Motion is light, not movement: the crystals light up, a slow glint crosses the facets, the curtain intro fades on one click.\n\nThis world refuses the category default of a burgundy-velvet, serif-script gala page, and the generic dark landing page with glowing cards, blurred glass and rounded tiles.",
+    "keyCharacteristics": [
+      "Pure black ground on every page; crystals enter from an edge through feathered gradient masks, at full strength.",
+      "One typeface, Jost, in two voices: light widely tracked capitals and firmer gold display words.",
+      "Gold foil only on the lockup, the slanted year tag, the primary button and the two signage words.",
+      "Hairline gold rules and twin diagonal hairlines instead of panels, cards and shadows.",
+      "Thin gold line icons in thin gold rings; square-cornered buttons.",
+      "One client-chosen exception: last year's gala photographs hang as tilted prints on coloured mats, with soft corners and drop shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Black Ground Rule",
+        "body": "The page is #000 everywhere, as on the artwork; tone is made with gold lines and crystal light, never with a lighter grey surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Foil Ration Rule",
+        "body": "The foil gradient appears on exactly five things: IMPERIAL and EXCELLENCE in the lockup, the slanted year tag, the gold primary button, the ballroom name on the route sign, and the day in the closing reminder. Everywhere else gold is flat.",
+        "section": "colors"
+      },
+      {
+        "name": "The Coral Full Stop Rule",
+        "body": "Coral is the dot in iMET and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Past-Gala Exception",
+        "body": "The 2025 photographs, and only they, keep the previous gallery look at the client's request: coloured mats, tilts, soft corners and drop shadows. The section's ground, heading and intro stay Crystal, and nothing outside these photos may borrow the look.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Not Colour Rule",
+        "body": "Warm white appears only as light moving across or flashing over the crystals, screen-blended, and as the QR plate; never as text or a surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Light tracked capitals name things; firm gold capitals announce them. Never set running sentences in tracked capitals beyond one short line.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shadow Rule",
+        "body": "Outside the past-gala photographs, nothing casts a shadow, glow or blur: the scrolled header is black at 0.9 alpha, and the photo viewer's backdrop is black at 0.92.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Outside the past-gala photographs, guest-facing controls and containers are square or slanted, never rounded; a circle must be one of the artwork's circles.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do set every page on #000000 and bring crystals in from an edge through feathered gradient masks, at full strength.",
+      "Do label facts with 13px gold capitals tracked 0.32em, and give the value in ivory beneath.",
+      "Do separate sections with a single 1px gold line (rgba(201, 165, 95, 0.24)).",
+      "Do use the Lockup component whole, with the slanted foil year tag, wherever the event's name is the hero.",
+      "Do keep one gold foil primary button per view and make every other action a ghost or a quiet link.",
+      "Do keep the past-gala photographs in their own print look: coloured mats, tilts, pinned labels and the wine ribbon, and keep their section's ground, heading and intro in the Crystal look.",
+      "Do draw icons as 1.4-stroke gold line SVGs, in a 1px gold ring where they mark a step.",
+      "Do keep emails free of pictures and web fonts, with the iMET mark as live text."
+    ],
+    "donts": [
+      "Don't use the foil gradient outside the lockup, the year tag, the gold button, the ballroom sign and the closing day.",
+      "Don't put guest content in panels, cards, glass or blurred surfaces; group it with hairlines.",
+      "Don't round guest-facing buttons or containers; circles are only the artwork's rings, dots, swatches and round viewer controls.",
+      "Don't use coral for anything but the iMET full stop, or burgundy, wine and crimson on guest pages (the dress-code swatches show the dress colours themselves).",
+      "Don't cast shadows, glows or blurs, tilt things, or use the mat colours anywhere outside the past-gala photographs.",
+      "Don't dim crystals with opacity; feather them with masks.",
+      "Don't add a second typeface or a script face; the Crystal look is Jost alone.",
+      "Don't place small capital kickers or eyebrows above headlines; capitals label data or are the heading.",
+      "Don't restyle the invitation card from this file until the client approves the Crystal preview."
+    ]
+  }
+}

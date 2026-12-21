@@ -1,0 +1,81 @@
+<!doctype html>
+<!--
+  Background artwork for the personalised PDF invitation card (public/email/card-bg.jpg).
+  Only decoration lives here; every word on the card is real text added by server/card.ts.
+  Regenerate: chrome --headless=new --window-size=1240,1754 --screenshot=card.png "file:///<path>/card-art.html"
+  then ffmpeg -i card.png -q:v 3 public/email/card-bg.jpg   (A5 portrait at 150 dpi: 1240 x 1754 px)
+-->
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #fbf4e6; } canvas { display: block; }</style>
+</head><body>
+<canvas id="c" width="1240" height="1754"></canvas>
+<script>
+const W = 1240, H = 1754, c = document.getElementById('c'), ctx = c.getContext('2d');
+let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// 1. Ivory paper warming to champagne and a soft rose gold at the foot.
+let g = ctx.createLinearGradient(0, 0, 0, H);
+g.addColorStop(0, '#fdf1da'); g.addColorStop(0.5, '#f6dca9'); g.addColorStop(1, '#e9bc78');
+ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+const glow = (x, y, r, col) => { const rg = ctx.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
+glow(W * 0.5, H * 0.62, 620, 'rgba(255, 246, 222, 0.7)');
+glow(W * 0.92, H * 0.97, 460, 'rgba(214, 140, 70, 0.45)');
+glow(W * 0.06, H * 0.98, 360, 'rgba(214, 150, 80, 0.35)');
+
+// 2. The burgundy band: wine at the top left deepening to the right, with a curved lower edge.
+const edge = (x) => 640 + Math.sin((x / W) * Math.PI) * 70 - (x / W) * 30;
+ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, edge(W));
+for (let x = W; x >= 0; x -= 8) ctx.lineTo(x, edge(x));
+ctx.closePath();
+g = ctx.createLinearGradient(0, 0, W, 700);
+g.addColorStop(0, '#b33a44'); g.addColorStop(0.45, '#8a2230'); g.addColorStop(1, '#5c1420');
+ctx.fillStyle = g; ctx.fill();
+ctx.save(); ctx.clip();
+glow(W * 0.5, 250, 560, 'rgba(240, 150, 90, 0.34)');
+glow(W * 0.88, 90, 300, 'rgba(255, 214, 140, 0.32)');
+glow(W * 0.12, 120, 340, 'rgba(255, 205, 130, 0.26)');
+for (let i = 0; i < 1600; i++) { // gold dust on the band
+  const x = rnd() * W, y = rnd() * 720, r = rnd() < 0.05 ? 1.4 + rnd() * 1.6 : 0.4 + rnd() * 0.9;
+  ctx.fillStyle = `rgba(${240 + rnd() * 15}, ${200 + rnd() * 40}, ${120 + rnd() * 60}, ${0.25 + rnd() * 0.5})`;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+}
+ctx.restore();
+
+// 3. Gold ribbons along the curved edge: thin strands with a warm sheen.
+function ribbon(off, strands, spread, alpha) {
+  for (let s = 0; s < strands; s++) {
+    const o = off + (s / (strands - 1) - 0.5) * spread;
+    ctx.beginPath();
+    for (let x = -20; x <= W + 20; x += 6) { const y = edge(x) + o + Math.sin(x / 140 + s) * 3; x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    const lg = ctx.createLinearGradient(0, 0, W, 0);
+    lg.addColorStop(0, `rgba(176, 124, 44, ${alpha * 0.4})`); lg.addColorStop(0.35, `rgba(240, 200, 110, ${alpha})`);
+    lg.addColorStop(0.65, `rgba(214, 160, 70, ${alpha})`); lg.addColorStop(1, `rgba(250, 222, 150, ${alpha * 0.9})`);
+    ctx.strokeStyle = lg; ctx.lineWidth = s % 4 === 0 ? 2.2 : 1; ctx.stroke();
+  }
+}
+ctx.save(); ctx.shadowColor = 'rgba(200, 140, 50, 0.45)'; ctx.shadowBlur = 14; ribbon(6, 14, 34, 0.95); ctx.restore();
+ribbon(40, 8, 18, 0.55);
+
+// 4. Fine gold dust on the paper, darker so it reads on a light ground.
+for (let i = 0; i < 1300; i++) {
+  const x = rnd() * W, y = 720 + rnd() * (H - 720), r = rnd() < 0.04 ? 1.1 + rnd() * 1.2 : 0.35 + rnd() * 0.7;
+  ctx.fillStyle = `rgba(${170 + rnd() * 40}, ${120 + rnd() * 40}, ${50 + rnd() * 30}, ${0.12 + rnd() * 0.3})`;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+}
+
+// 5. Soft gold trails rising from the lower corners.
+function corner(x0, y0, x1, y1, cx, cy, n, alpha) {
+  for (let i = 0; i < n; i++) {
+    ctx.beginPath(); ctx.moveTo(x0, y0 - i * 7); ctx.quadraticCurveTo(cx, cy - i * 9, x1, y1 - i * 4);
+    ctx.strokeStyle = `rgba(${200 + i * 3}, ${150 + i * 4}, 70, ${alpha * (1 - i / n)})`; ctx.lineWidth = i % 3 ? 0.9 : 1.6; ctx.stroke();
+  }
+}
+corner(-20, H - 60, 460, H + 20, 160, H - 220, 16, 0.85);
+corner(W + 20, H - 120, W - 560, H + 20, W - 140, H - 320, 18, 0.9);
+
+// 6. A fine double gold border.
+const frame = (inset, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.roundRect(inset, inset, W - inset * 2, H - inset * 2, 18); ctx.stroke(); };
+frame(30, 4, 'rgba(184, 134, 47, 1)');
+frame(46, 1.6, 'rgba(184, 134, 47, 0.9)');
+</script>
+</body></html>

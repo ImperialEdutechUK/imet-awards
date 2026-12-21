@@ -5,7 +5,7 @@ import { InviteClient } from '@/components/InviteClient';
 import { PortalShell } from '@/components/PortalShell';
 
 export const metadata: Metadata = {
-  title: 'Your RSVP',
+  title: 'Your invitation',
   robots: { index: false, follow: false, nocache: true },
   referrer: 'no-referrer',
 };
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function InvitePage() {
   return (
     <CurtainIntro>
-      <PortalShell label="Personal RSVP">
+      <PortalShell label="Your invitation">
         <Suspense fallback={null}>
           <InviteClient />
         </Suspense>

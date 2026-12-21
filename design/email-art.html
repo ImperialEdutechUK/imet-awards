@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  Source of the artwork embedded in the emails (server/emailArt.ts) and the card texture (public/email/glitter.jpg).
+  To regenerate:
+   1. Put the fonts beside this file: fonts/fontsource-pinyon-script-5.3.0/ and fonts/fontsource-cinzel-5.3.0/
+      (npm pack @fontsource/pinyon-script@5.3.0 @fontsource/cinzel@5.3.0, then extract), and fonts/playfair.woff2
+      (from node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2).
+   2. Screenshot each piece with headless Chrome at 1200 px wide:
+      chrome --headless=new --allow-file-access-from-files --window-size=1200,<h> --screenshot=<name>.png "file:///<path>/email-art.html?kind=<name>"
+      The emails use trails/900 (light trails, no text: the text is live in the email), footer/300 and glitter/800;
+      hero/1000 and header/640 are the earlier all-image versions, kept for reference.
+   3. Convert to JPEG (ffmpeg -i <name>.png -q:v 4 <name>.jpg) and save trails.jpg, footer.jpg and glitter.jpg
+      (glitter scaled to 600 px) in public/email/. The emails load them from the website as backgrounds.
+  Fonts are open source (SIL Open Font License). The card colour #0e0905 must match CARD in server/emails.ts.
+-->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Pinyon'; src: url('fonts/fontsource-pinyon-script-5.3.0/files/pinyon-script-latin-400-normal.woff2'); }
+@font-face { font-family: 'Cinzel'; font-weight: 400; src: url('fonts/fontsource-cinzel-5.3.0/files/cinzel-latin-400-normal.woff2'); }
+@font-face { font-family: 'Cinzel'; font-weight: 600; src: url('fonts/fontsource-cinzel-5.3.0/files/cinzel-latin-600-normal.woff2'); }
+@font-face { font-family: 'Playfair'; font-weight: 400 900; src: url('fonts/playfair.woff2'); }
+html, body { margin: 0; background: #0e0905; }
+.art { position: relative; width: 1200px; overflow: hidden; background: #0e0905; }
+canvas, svg.waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gold { background: linear-gradient(180deg, #fff6d2 0%, #f8d985 30%, #e7b452 55%, #b9802a 78%, #f3cf7c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.center { position: absolute; left: 0; right: 0; text-align: center; }
+.ring { width: 168px; height: 168px; margin: 0 auto; border-radius: 50%; box-sizing: border-box; padding: 6px; background: linear-gradient(160deg, #fff3c8, #f0c45e 40%, #b07a26 72%, #f6d27f); box-shadow: 0 0 40px rgba(240, 180, 80, 0.35); }
+.ring div { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #120b06; }
+.ring span { font-family: 'Playfair'; font-weight: 700; font-size: 56px; letter-spacing: -1px; }
+.org { margin-top: 20px; font-family: 'Cinzel'; font-weight: 600; font-size: 40px; letter-spacing: 8px; }
+.req { font-family: 'Cinzel'; font-weight: 400; font-size: 27px; letter-spacing: 6px; line-height: 1.55; color: #e9c779; }
+.name { font-family: 'Cinzel'; font-weight: 600; font-size: 40px; letter-spacing: 14px; }
+.script { white-space: nowrap; font-family: 'Pinyon'; font-size: 196px; line-height: 1; filter: drop-shadow(0 0 22px rgba(245, 190, 90, 0.45)); }
+.year { font-family: 'Cinzel'; font-weight: 600; font-size: 34px; letter-spacing: 20px; }
+.rule { width: 160px; height: 2px; margin: 0 auto; background: linear-gradient(90deg, transparent, #f0c45e, transparent); }
+</style></head>
+<body>
+<div id="stage"></div>
+<script>
+const params = new URLSearchParams(location.search);
+const kind = params.get('kind');
+const W = 1200, H = { hero: 1000, header: 640, trails: 900, footer: 300, glitter: 800 }[kind];
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// Warm card with fine gold glitter, like foil-flecked card stock.
+function glitter(ctx, density) {
+  const g = ctx.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H * 0.45, W * 0.75);
+  g.addColorStop(0, '#1a1009'); g.addColorStop(1, '#0e0905');
+  ctx.fillStyle = kind === 'glitter' ? '#0e0905' : g; ctx.fillRect(0, 0, W, H);
+  // Plain card colour at the joining edges (under the glitter), so the email body continues the card seamlessly.
+  if (kind === 'hero' || kind === 'header' || kind === 'trails') fadeEdge(ctx, H - 260, H);
+  if (kind === 'footer') fadeEdge(ctx, 140, 0);
+  for (let i = 0; i < density; i++) {
+    const x = rnd() * W, y = rnd() * H, r = rnd() < 0.04 ? 1.2 + rnd() * 1.6 : 0.35 + rnd() * 0.75;
+    const hue = 36 + rnd() * 14, light = 55 + rnd() * 30;
+    ctx.fillStyle = `hsla(${hue}, 85%, ${light}%, ${0.18 + rnd() * 0.55})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+// Ribbons of light: many thin strands around a curve, a wide soft glow, and a white-hot core.
+function ribbon(ctx, curve, { strands = 22, spread = 46, width = 1.4, glow = 60, alpha = 1 }) {
+  const along = (t, off) => { const p = curve(t), q = curve(Math.min(1, t + 0.002)); const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; return [p[0] - (dy / l) * off, p[1] + (dx / l) * off]; };
+  const path = (off, wobble) => { ctx.beginPath(); for (let i = 0; i <= 220; i++) { const t = i / 220; const [x, y] = along(t, off + Math.sin(t * 9 + wobble) * spread * 0.18); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } };
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  ctx.filter = `blur(${glow * 0.45}px)`; ctx.strokeStyle = `rgba(232, 150, 45, ${0.38 * alpha})`; ctx.lineWidth = spread * 1.2; path(0, 0); ctx.stroke();
+  ctx.filter = `blur(${glow * 0.15}px)`; ctx.strokeStyle = `rgba(250, 196, 90, ${0.45 * alpha})`; ctx.lineWidth = spread * 0.45; path(0, 1); ctx.stroke();
+  ctx.filter = 'none';
+  for (let s = 0; s < strands; s++) {
+    const off = (s / (strands - 1) - 0.5) * spread * 2, edge = 1 - Math.abs(off) / (spread * 1.05);
+    ctx.strokeStyle = `rgba(${245 + rnd() * 10}, ${185 + rnd() * 50}, ${80 + rnd() * 70}, ${(0.25 + 0.7 * edge) * alpha})`;
+    ctx.lineWidth = width * (0.5 + rnd()); path(off, s * 0.7); ctx.stroke();
+  }
+  ctx.filter = 'blur(2px)'; ctx.strokeStyle = `rgba(255, 244, 210, ${0.85 * alpha})`; ctx.lineWidth = 3; path(spread * 0.1, 2); ctx.stroke();
+  ctx.filter = 'none'; ctx.restore();
+}
+function flare(ctx, x, y, r, a = 1) {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(255, 246, 215, ${a})`); g.addColorStop(0.15, `rgba(252, 210, 120, ${0.8 * a})`); g.addColorStop(0.5, `rgba(230, 150, 50, ${0.25 * a})`); g.addColorStop(1, 'rgba(200, 120, 30, 0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+const bez = (p0, p1, p2, p3) => (t) => { const u = 1 - t; return [0, 1].map((k) => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]); };
+// The card fades to the plain card colour at its joining edge, so the email body continues it seamlessly.
+function fadeEdge(ctx, from, to) { const g = ctx.createLinearGradient(0, from, 0, to); g.addColorStop(0, 'rgba(14, 9, 5, 0)'); g.addColorStop(1, 'rgba(14, 9, 5, 1)'); ctx.fillStyle = g; ctx.fillRect(0, Math.min(from, to), W, Math.abs(to - from)); }
+
+const stage = document.getElementById('stage');
+stage.innerHTML = `<div class="art" style="height:${H}px"><canvas id="c" width="${W}" height="${H}"></canvas><div id="txt"></div></div>`;
+const ctx = document.getElementById('c').getContext('2d');
+glitter(ctx, kind === 'glitter' ? 2600 : 3200);
+
+if (kind === 'hero' || kind === 'header' || kind === 'trails') {
+  const s = kind === 'header' ? 0.8 : 1;
+  // top-right swoosh dropping down the right edge
+  ribbon(ctx, bez([430, -40], [820, 40 * s], [1080, 70 * s], [1260, 420 * s]), { spread: 40 * s, strands: 24 });
+  ribbon(ctx, bez([620, -60], [930, 60 * s], [1120, 140 * s], [1240, 520 * s]), { spread: 18 * s, strands: 12, alpha: 0.7 });
+  // top-left arc rising from the left edge
+  ribbon(ctx, bez([-60, 470 * s], [60, 220 * s], [210, 60 * s], [470, -50]), { spread: 34 * s, strands: 20 });
+  ribbon(ctx, bez([-40, 300 * s], [80, 160 * s], [170, 40 * s], [300, -40]), { spread: 14 * s, strands: 10, alpha: 0.65 });
+  flare(ctx, 1150, 150 * s, 120 * s, 0.75); flare(ctx, 120, 210 * s, 90 * s, 0.6); flare(ctx, 760, 30 * s, 70 * s, 0.5);
+}
+if (kind === 'footer') {
+  ribbon(ctx, bez([-60, 200], [260, 60], [560, 330], [1260, 120]), { spread: 36, strands: 24 });
+  ribbon(ctx, bez([-60, 270], [300, 180], [700, 330], [1260, 230]), { spread: 16, strands: 12, alpha: 0.7 });
+  ribbon(ctx, bez([820, 340], [980, 200], [1100, 150], [1260, 40]), { spread: 22, strands: 14, alpha: 0.85 });
+  flare(ctx, 1080, 170, 140, 0.8); flare(ctx, 240, 140, 80, 0.5);
+}
+
+const t = document.getElementById('txt');
+if (kind === 'hero') t.innerHTML = `
+  <div class="center" style="top:150px"><div class="ring"><div><span class="gold">iMET</span></div></div><div class="org gold">IMPERIAL EDUTECH</div></div>
+  <div class="center req" style="top:470px">REQUESTS THE HONOUR OF YOUR PRESENCE<br>AT OUR</div>
+  <div class="center" style="top:590px"><div class="name gold">IMPERIAL EXCELLENCE</div></div>
+  <div class="center" style="top:660px"><div class="script gold">Awards &amp; Gala</div></div>
+  <div class="center" style="top:868px"><div class="rule"></div></div>
+  <div class="center" style="top:896px"><div class="year gold">2026</div></div>`;
+if (kind === 'header') t.innerHTML = `
+  <div class="center" style="top:110px"><div class="ring" style="width:132px;height:132px"><div><span class="gold" style="font-size:44px">iMET</span></div></div></div>
+  <div class="center" style="top:285px"><div class="name gold" style="font-size:38px;letter-spacing:12px">IMPERIAL EXCELLENCE</div></div>
+  <div class="center" style="top:345px"><div class="script gold" style="font-size:156px">Awards &amp; Gala</div></div>
+  <div class="center" style="top:560px"><div class="year gold" style="font-size:28px">2026</div></div>`;
+</script>
+</body></html>

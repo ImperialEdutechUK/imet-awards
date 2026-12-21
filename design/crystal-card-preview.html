@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  PREVIEW ONLY: the invitation card in the Crystal look, for approval before the live card changes.
+  Same proportions as the live card (4380 x 6000). The name and the QR code are samples; on the real card
+  they are drawn per guest by server/card.ts. Rendered to design/crystal-invitation-card-preview.png.
+-->
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Jost'; src: url('../node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  html, body { margin: 0; background: #000; }
+  .card { position: relative; width: 1460px; height: 2000px; overflow: hidden; background: #000; font-family: 'Jost', sans-serif; color: #e6e1d3; }
+  .crystals { position: absolute; right: 0; bottom: 0; width: 600px; height: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%), linear-gradient(90deg, transparent 0%, #000 28%); -webkit-mask-composite: source-in; }
+  .inner { position: absolute; left: 116px; top: 120px; right: 116px; }
+  .mark { width: 250px; display: block; }
+  .invited { margin-top: 104px; font-weight: 300; font-size: 44px; letter-spacing: 0.32em; text-transform: uppercase; color: #dccfa8; }
+  .lk { margin-top: 44px; text-transform: uppercase; line-height: 1.02; }
+  .lk span { display: block; font-size: 112px; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .top { font-weight: 300; letter-spacing: 0.12em; background-image: linear-gradient(180deg, #f2e2ad 0%, #d6bd7e 55%, #b99a55 100%); }
+  .main { margin-top: 10px; font-weight: 600; letter-spacing: 0.135em; background-image: linear-gradient(180deg, #f0dc9e 0%, #d9ba6f 38%, #b89040 62%, #e2c57f 100%); }
+  .sub { display: flex; align-items: center; gap: 30px; margin-top: 34px; font-size: 30px; text-transform: uppercase; }
+  .sub b { font-weight: 400; letter-spacing: 0.62em; color: #e6e1d3; }
+  .year { position: relative; padding: 12px 30px; font-weight: 600; letter-spacing: 0.26em; color: #0b0906; }
+  .year::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(-18deg); background: linear-gradient(180deg, #f0dc9e 0%, #d9ba6f 38%, #b89040 62%, #e2c57f 100%); }
+  .year { isolation: isolate; }
+  .rule { margin-top: 62px; height: 1.5px; width: 1120px; background: linear-gradient(90deg, #c9a55f 0%, rgba(201,165,95,0.4) 60%, transparent 100%); }
+  .label { font-weight: 500; font-size: 22px; letter-spacing: 0.32em; text-transform: uppercase; color: #c9a55f; }
+  .for { margin-top: 54px; }
+  .name { margin-top: 14px; font-weight: 400; font-size: 76px; line-height: 1.1; letter-spacing: 0.02em; color: #f2ecdc; }
+  .grid { display: grid; grid-template-columns: 540px 520px; gap: 48px 40px; margin-top: 56px; }
+  .fact { display: flex; gap: 26px; align-items: flex-start; }
+  .fact svg { flex: none; width: 46px; height: 46px; fill: none; stroke: #c9a55f; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .val { margin-top: 12px; font-size: 38px; line-height: 1.25; color: #e6e1d3; }
+  .det { margin-top: 8px; font-size: 25px; line-height: 1.35; color: rgba(230,225,211,0.72); }
+  .qrrow { position: absolute; left: 116px; bottom: 130px; display: flex; align-items: flex-end; gap: 44px; }
+  .qr { width: 400px; height: 400px; padding: 18px; background: #fff; box-sizing: border-box; }
+  .qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .qrnote { width: 330px; padding-bottom: 8px; line-height: 1.9; }
+</style></head><body>
+<div class="card">
+  <img class="crystals" src="../public/brand/crystals-corner.webp" alt="">
+  <div class="inner">
+    <img class="mark" src="imet-mark-white.png" alt="iMET Imperial EduTech">
+    <div class="invited">You are invited to</div>
+    <div class="lk"><span class="top">Imperial</span><span class="main">Excellence</span></div>
+    <div class="sub"><b>Awards &amp; Gala</b><span class="year">2026</span></div>
+    <div class="rule"></div>
+    <div class="label for">Reserved for</div>
+    <div class="name">Jane Perera</div>
+    <div class="grid">
+      <div class="fact"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4"/></svg><div><div class="label">Date</div><div class="val">Saturday 9 January 2027</div></div></div>
+      <div class="fact"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2.5"/></svg><div><div class="label">Time</div><div class="val">6.30 pm to 11.30 pm</div></div></div>
+      <div class="fact"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><div><div class="label">Venue</div><div class="val">Celestine Ballroom, Level 22</div><div class="det">Cinnamon Life at City of Dreams, Colombo</div></div></div>
+      <div class="fact"><svg viewBox="0 0 24 24"><path d="M3.5 7.5v9l6-3v-3zM20.5 7.5v9l-6-3v-3zM9.5 10.5h5v3h-5z"/></svg><div><div class="label">Dress code</div><div class="val">Black, red (burgundy) and gold</div></div></div>
+    </div>
+  </div>
+  <div class="qrrow">
+    <div class="qr"><img src="data:image/png;base64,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" alt="Sample QR code"></div>
+    <div class="label qrnote">Please bring your QR ticket for check in</div>
+  </div>
+</div>
+</body></html>

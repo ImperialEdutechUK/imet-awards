@@ -1,115 +1,89 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import type { Html5Qrcode } from 'html5-qrcode';
+import { useCallback, useEffect, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { api } from '@/lib/clientApi';
 import { event } from '@/lib/event';
+import Link from 'next/link';
+import { AfterEventManager } from './AfterEventManager';
+import { AttendanceManager } from './AttendanceManager';
+import { GuestManager, type Automation, type Counts } from './GuestManager';
 import { SurveyManager } from './SurveyManager';
 import p from './portal.module.css';
 import s from './staff.module.css';
 
-type Counts = { total: number; sent: number; received: number; confirmed: number; declined: number; checkedIn: number };
-type Result = { kind: 'idle' | 'working' | 'good' | 'warning' | 'bad'; heading: string; text: string };
 type ApiError = Error & { status?: number };
 
-const TOKEN_RE = /^[a-f0-9]{32}$/i;
+const TABS = [
+  { id: 'guests', label: 'Guests' },
+  { id: 'attendance', label: 'Attendance' },
+  { id: 'survey', label: 'Survey' },
+  { id: 'after', label: 'After the event' },
+] as const;
+type Tab = (typeof TABS)[number]['id'];
+
 const STATS: [keyof Counts, string][] = [
-  ['total', 'On HR list'], ['sent', 'Invitations sent'], ['received', 'Acknowledged'],
-  ['confirmed', 'Confirmed'], ['declined', 'Declined'], ['checkedIn', 'Checked in'],
+  ['total', 'On HR list'], ['sent', 'Invitations sent'], ['present', 'Present'],
+  ['notArrived', 'Not arrived'], ['absent', 'Absent'],
 ];
 
-/** Accepts a bare token or a full pass link (old or new address format). */
-function parsePass(text: string) {
-  const value = String(text || '').trim();
-  if (TOKEN_RE.test(value)) return value.toLowerCase();
-  try {
-    const token = new URL(value).searchParams.get('token');
-    if (token && TOKEN_RE.test(token)) return token.toLowerCase();
-  } catch { /* not a link */ }
-  return null;
-}
-
-/** Password-protected check-in dashboard for entry staff: live totals, camera scanner and manual fallback. */
+/**
+ * Password-protected staff dashboard: invitation and attendance totals, then four tools: the guest
+ * list and invitations (with the automatic countdown emails), attendance (the check-in scanner and the
+ * Excel sheet), the post-event survey, and the thank-you email with winners.
+ */
 export function StaffClient() {
   const [phase, setPhase] = useState<'checking' | 'login' | 'dashboard'>('checking');
   const [counts, setCounts] = useState<Counts | null>(null);
   const [loginStatus, setLoginStatus] = useState('');
+  const [refreshNote, setRefreshNote] = useState('');
   const [password, setPassword] = useState('');
-  const [manual, setManual] = useState('');
-  const [scanning, setScanning] = useState(false);
-  const [result, setResult] = useState<Result>({ kind: 'idle', heading: '', text: 'Check-in results will appear here.' });
-  const scanner = useRef<Html5Qrcode | null>(null);
-  const busy = useRef(false);
-  const lastSeen = useRef('');
+  const [automation, setAutomation] = useState<Automation | null>(null);
+  const [tab, setTab] = useState<Tab>('guests');
+  const [visited, setVisited] = useState<Set<Tab>>(() => new Set(['guests']));
 
   const refresh = useCallback(async () => {
     try {
       const data = await api<{ counts: Counts }>('summary');
       setCounts(data.counts);
+      setRefreshNote('');
       setPhase('dashboard');
     } catch (e) {
       if ((e as ApiError).status === 401) setPhase('login');
-      else { setPhase((current) => (current === 'checking' ? 'login' : current)); setResult({ kind: 'bad', heading: 'Totals unavailable', text: (e as Error).message }); setLoginStatus((e as Error).message); }
+      else {
+        setPhase((current) => (current === 'checking' ? 'login' : current));
+        setLoginStatus((e as Error).message);
+        setRefreshNote(`Totals unavailable: ${(e as Error).message}`);
+      }
     }
   }, []);
+
+  useEffect(() => { refresh(); }, [refresh]);
 
   useEffect(() => {
-    refresh();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-  }, [refresh]);
+    if (phase !== 'dashboard' || automation) return;
+    api<Automation>('automation').then(setAutomation).catch(() => {});
+  }, [phase, automation]);
 
-  const stopScanner = useCallback(async () => {
-    if (scanner.current && scanner.current.isScanning) {
-      try { await scanner.current.stop(); } catch { /* already stopped */ }
-    }
-    setScanning(false);
+  const open = useCallback((next: Tab) => {
+    setTab(next);
+    setVisited((v) => (v.has(next) ? v : new Set(v).add(next)));
+    history.replaceState(null, '', next === 'guests' ? location.pathname : `#${next}`);
   }, []);
-  useEffect(() => () => { stopScanner(); }, [stopScanner]);
 
-  const checkIn = useCallback(async (raw: string) => {
-    const token = parsePass(raw);
-    if (!token) { setResult({ kind: 'bad', heading: 'Pass not recognised', text: 'Scan a valid event QR code or enter the full pass link.' }); return; }
-    if (busy.current) return;
-    busy.current = true;
-    setResult({ kind: 'working', heading: 'Checking the HR list…', text: 'Please keep the pass ready.' });
-    try {
-      const data = await api<{ guest: { name: string; department?: string; seat?: string }; alreadyCheckedIn?: boolean }>('checkin', 'POST', { token });
-      const g = data.guest;
-      const details = `${g.department ? `${g.department} · ` : ''}${g.seat ? `Seat ${g.seat}` : 'Seat not assigned'}`;
-      setResult(data.alreadyCheckedIn
-        ? { kind: 'warning', heading: `Already checked in: ${g.name}`, text: details }
-        : { kind: 'good', heading: `Welcome, ${g.name}`, text: details });
-      setManual('');
-      await refresh();
-    } catch (e) {
-      setResult({ kind: 'bad', heading: 'Unable to check in', text: (e as Error).message });
-    } finally {
-      busy.current = false;
-    }
-  }, [refresh]);
-
-  const toggleScanner = async () => {
-    if (scanning) { await stopScanner(); return; }
-    try {
-      const { Html5Qrcode } = await import('html5-qrcode');
-      scanner.current = scanner.current ?? new Html5Qrcode('reader');
-      await scanner.current.start(
-        { facingMode: 'environment' },
-        { fps: 8, qrbox: { width: 220, height: 220 } },
-        async (value) => {
-          const token = parsePass(value);
-          if (!token || busy.current || token === lastSeen.current) return;
-          lastSeen.current = token;
-          await checkIn(token);
-          setTimeout(() => { if (lastSeen.current === token) lastSeen.current = ''; }, 4500);
-        },
-        () => {},
-      );
-      setScanning(true);
-    } catch {
-      setResult({ kind: 'bad', heading: 'Camera could not start', text: 'Allow camera permission in the browser, or use manual check-in.' });
-      await stopScanner();
-    }
+  // /staff#attendance, #survey and #after open that section directly, so a link can be shared or bookmarked.
+  useEffect(() => {
+    const fromHash = TABS.find((t) => `#${t.id}` === location.hash)?.id;
+    if (fromHash) open(fromHash);
+  }, [open]);
+  // Arrow keys move between tabs, as in any native tab bar.
+  const onTabKey = (e: KeyboardEvent) => {
+    const at = TABS.findIndex((t) => t.id === tab);
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = TABS[(at + step + TABS.length) % TABS.length].id;
+    open(next);
+    document.getElementById(`tab-${next}`)?.focus();
   };
 
   const signIn = async (e: FormEvent) => {
@@ -125,9 +99,8 @@ export function StaffClient() {
   };
 
   const signOut = async () => {
-    await stopScanner();
     try { await api('logout', 'POST'); } catch { /* session already ended */ }
-    setCounts(null); setPhase('login');
+    setCounts(null); setAutomation(null); setPhase('login');
   };
 
   if (phase === 'checking') {
@@ -137,8 +110,8 @@ export function StaffClient() {
   if (phase === 'login') {
     return (
       <div className={`${p.panel} ${s.login}`}>
-        <h1 className={p.title}>Staff check-in</h1>
-        <p className={p.text}>{event.dateText} · {event.venue} {event.city}. Sign in with the staff password to manage arrivals.</p>
+        <h1 className={p.title}>Staff dashboard</h1>
+        <p className={p.text}>{event.dateText} · {event.ballroom}, {event.venue}. Sign in with the staff password to manage the guest list, invitations, attendance, survey and follow-up emails.</p>
         <form className={s.form} onSubmit={signIn}>
           <label htmlFor="staff-password">Staff password</label>
           <input id="staff-password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
@@ -153,50 +126,49 @@ export function StaffClient() {
     <div className={s.dashboard}>
       <div className={s.titleRow}>
         <div>
-          <h1 className={p.title}>Guest check-in</h1>
-          <p className={p.text}>Scan each guest&apos;s QR pass with this device&apos;s camera, or check in by hand below.</p>
+          <h1 className={p.title}>Staff dashboard</h1>
+          <p className={p.text}>Upload the guest list, send the invitations and reminders, check guests in on the night, and follow up after the event.</p>
         </div>
-        <button type="button" className="btn btn-ghost" onClick={signOut}>Sign out</button>
+        <div className={s.titleActions}>
+          <Link className="btn btn-gold" href="/staff/checkin">Check-in scanner</Link>
+          <button type="button" className="btn btn-ghost" onClick={refresh}>Refresh</button>
+          <button type="button" className="btn btn-ghost" onClick={signOut}>Sign out</button>
+        </div>
       </div>
 
       <dl className={s.stats}>
         {STATS.map(([key, label]) => (
-          <div key={key} className={`${s.stat} ${key === 'checkedIn' ? s.statKey : ''}`}>
+          <div key={key} className={`${s.stat} ${key === 'present' ? s.statKey : ''}`}>
             <dt>{label}</dt>
             <dd>{counts ? counts[key] : '–'}</dd>
           </div>
         ))}
       </dl>
+      {refreshNote && <p className={`${p.message} ${p.messageError}`} role="status">{refreshNote}</p>}
 
-      <div className={s.columns}>
-        <section className={s.card} aria-labelledby="scan-title">
-          <h2 id="scan-title">Scan a guest pass</h2>
-          <p>Allow camera access when asked, then point the camera at the guest&apos;s QR code.</p>
-          <div className={s.reader}>
-            <div id="reader" />
-            {!scanning && <div className={s.readerOff}><span aria-hidden="true" /><em>Camera is off</em></div>}
-          </div>
-          <button type="button" className="btn btn-gold btn-block" onClick={toggleScanner}>{scanning ? 'Stop scanner' : 'Start scanner'}</button>
-          <p className={s.hint}>For quicker access at the entrance, add this page to your phone&apos;s home screen.</p>
-        </section>
-
-        <section className={s.card} aria-labelledby="manual-title">
-          <h2 id="manual-title">Manual check-in</h2>
-          <p>Use this when a QR code cannot be scanned.</p>
-          <form className={s.form} onSubmit={(e) => { e.preventDefault(); checkIn(manual); }}>
-            <label htmlFor="guest-token">Guest pass link or 32-character code</label>
-            <textarea id="guest-token" rows={3} value={manual} onChange={(e) => setManual(e.target.value)} placeholder="https://…/ticket?token=…" />
-            <button className="btn btn-wine btn-block" type="submit">Check in guest</button>
-          </form>
-          <div className={`${s.result} ${s[result.kind]}`} role="status" aria-live="polite">
-            {result.heading && <strong>{result.heading}</strong>}
-            <p>{result.text}</p>
-          </div>
-          <button type="button" className="link-quiet" onClick={refresh}>Refresh attendance totals</button>
-        </section>
+      <div className={s.tabs} role="tablist" aria-label="Dashboard sections" onKeyDown={onTabKey}>
+        {TABS.map((t) => (
+          <button
+            key={t.id} id={`tab-${t.id}`} type="button" role="tab"
+            aria-selected={tab === t.id} aria-controls={`panel-${t.id}`} tabIndex={tab === t.id ? 0 : -1}
+            className={s.tab} onClick={() => open(t.id)}
+          >{t.label}</button>
+        ))}
       </div>
 
-      <SurveyManager checkedIn={counts?.checkedIn ?? 0} />
+      {/* Each panel loads the first time it is opened, then stays mounted so work in progress is kept. */}
+      <div id="panel-guests" role="tabpanel" aria-labelledby="tab-guests" hidden={tab !== 'guests'}>
+        <GuestManager counts={counts} onCounts={setCounts} automation={automation} onAutomation={setAutomation} />
+      </div>
+      <div id="panel-attendance" role="tabpanel" aria-labelledby="tab-attendance" hidden={tab !== 'attendance'}>
+        {visited.has('attendance') && <AttendanceManager counts={counts} onRefresh={refresh} />}
+      </div>
+      <div id="panel-survey" role="tabpanel" aria-labelledby="tab-survey" hidden={tab !== 'survey'}>
+        {visited.has('survey') && <SurveyManager automationOn={automation ? automation.on : null} />}
+      </div>
+      <div id="panel-after" role="tabpanel" aria-labelledby="tab-after" hidden={tab !== 'after'}>
+        {visited.has('after') && <AfterEventManager automationOn={automation ? automation.on : null} />}
+      </div>
     </div>
   );
 }

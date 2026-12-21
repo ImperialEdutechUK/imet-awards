@@ -1,0 +1,47 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "cdk.out/**",
+      "out/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "design/email-art.html"
+        ],
+        "createdAt": "2026-11-20T16:19:31.588Z",
+        "reason": "user brief: invitation template reference uses metallic gold-foil lettering; this file renders that artwork for emails, not page text"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "design/email-art.html"
+        ],
+        "createdAt": "2026-11-20T16:29:36.208Z",
+        "reason": "user brief: invitation reference has glowing gold light trails and a glowing monogram; this file renders that email artwork"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/home.module.css"
+        ],
+        "createdAt": "2026-12-18T13:03:47.804Z",
+        "reason": "user brief: Crystal artwork (E:/AwardImet) sets EXCELLENCE, SATURDAY and CELESTINE BALLROOM in metallic gold foil; the foil is the brand lockup itself"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/brand.module.css"
+        ],
+        "createdAt": "2026-12-18T13:03:48.038Z",
+        "reason": "user brief: Crystal artwork (E:/AwardImet) sets EXCELLENCE, SATURDAY and CELESTINE BALLROOM in metallic gold foil; the foil is the brand lockup itself"
+      }
+    ]
+  }
+}

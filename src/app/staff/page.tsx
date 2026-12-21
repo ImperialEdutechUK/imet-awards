@@ -3,14 +3,13 @@ import { PortalShell } from '@/components/PortalShell';
 import { StaffClient } from '@/components/StaffClient';
 
 export const metadata: Metadata = {
-  title: 'Staff check-in',
+  title: 'Staff dashboard',
   robots: { index: false, follow: false },
-  appleWebApp: { capable: true, title: 'iMET Check-in', statusBarStyle: 'black-translucent' },
 };
 
 export default function StaffPage() {
   return (
-    <PortalShell label="Staff check-in" wide>
+    <PortalShell label="Staff dashboard" wide crystals={false}>
       <StaffClient />
     </PortalShell>
   );

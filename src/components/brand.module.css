@@ -1,0 +1,24 @@
+.mark { display: block; height: auto; }
+
+/* Title lockup. --lk is the capital height unit; everything else is proportioned from it, as on the LED wall. */
+.lockup { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--font-display); line-height: 1; text-transform: uppercase; }
+.lockup > span { display: block; }
+.top, .main {
+  font-size: calc(var(--lk) * 1.42); line-height: 1.02;
+  background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.top { font-weight: 300; letter-spacing: 0.12em; background-image: linear-gradient(180deg, #f2e2ad 0%, #d6bd7e 55%, #b99a55 100%); }
+.main { margin-top: 0.12em; font-weight: 600; letter-spacing: 0.135em; }
+.subRow { display: flex !important; align-items: center; gap: 0.9em; margin-top: calc(var(--lk) * 0.42); font-size: calc(var(--lk) * 0.34); }
+.sub { font-weight: 400; letter-spacing: 0.62em; color: var(--ivory); white-space: nowrap; }
+.year {
+  position: relative; isolation: isolate; display: inline-block; padding: 0.42em 0.95em; margin-left: -0.3em;
+  font-family: var(--font-display); font-weight: 600; letter-spacing: 0.26em; line-height: 1; color: #0b0906; white-space: nowrap;
+}
+.year::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--foil); transform: skewX(-18deg); }
+.year > span { margin-right: -0.26em; }
+
+.hairlines { position: absolute; pointer-events: none; }
+.hairlines line { stroke: var(--gold); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.55; }
+
+.icon { flex: none; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }

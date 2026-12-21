@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TicketPage() {
   return (
-    <PortalShell label="Entry pass">
+    <PortalShell label="Your QR pass">
       <Suspense fallback={null}>
         <TicketClient />
       </Suspense>

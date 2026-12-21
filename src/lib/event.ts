@@ -5,17 +5,25 @@
  */
 export const event = {
   organisation: 'iMET',
+  organisationFull: 'Imperial EduTech',
   name: 'Imperial Excellence Awards & Gala 2026',
   title: { top: 'Imperial', main: 'Excellence', sub: 'Awards & Gala', year: '2026' },
   shortName: 'Imperial Excellence',
 
-  startISO: '2027-01-09T18:00:00+05:30',
+  startISO: '2027-01-09T18:30:00+05:30',
   endISO: '2027-01-09T23:30:00+05:30',
+  // Guests not checked in at the entrance by this time are marked Absent.
+  attendanceClosesISO: '2027-01-10T02:00:00+05:30',
   dayText: 'Saturday',
   dateText: '9 January 2027',
-  timeText: '6:00 PM – 11:30 PM',
+  timeText: '6.30 pm – 11.30 pm',
+  startText: '6.30 pm',
   timezoneText: 'Sri Lanka time (UTC+05:30)',
-  venue: 'Cinnamon Life',
+
+  ballroom: 'Celestine Ballroom',
+  level: 'Level 22',
+  venue: 'Cinnamon Life at City of Dreams',
+  address: 'No. 01, Justice Akbar Mawatha, Colombo 02',
   city: 'Colombo',
   location: 'Colombo, Sri Lanka',
 
@@ -24,34 +32,74 @@ export const event = {
     'An evening dedicated to honouring the outstanding achievements, dedication and contributions of our people throughout 2026.',
   closing:
     'Join us for an elegant evening of recognition, celebration and unforgettable memories as we honour the people who make iMET exceptional.',
-  signoff: 'Please reserve the date',
-  notes: ['Attendance is mandatory.', 'Further details will be communicated soon.'],
-
-  pillars: [
-    { title: 'Celebrating excellence', text: 'A night that honours the standard our people set, and the pride we take in it.' },
-    { title: 'Recognising achievement', text: 'The milestones of 2026, and the individuals and teams whose work delivered them.' },
-    { title: 'Inspiring the future', text: 'A shared moment to carry forward into everything we set out to achieve next.' },
-  ],
+  notes: ['Attendance is mandatory.', 'Please bring your QR ticket for check in.'],
+  checkInNote: 'Please bring your QR ticket for check in',
 
   programme: [
-    { heading: 'Arrival and welcome', detail: 'Guests are received as the evening opens.' },
-    { heading: 'Recognition and awards', detail: 'The presentation of the Imperial Excellence Awards.' },
+    { heading: 'Arrival and welcome', detail: 'Check in at the reception desk, then the photo wall, as the doors open at 6.30 pm.' },
+    { heading: 'Recognition and awards', detail: 'The presentation of the Imperial Excellence Awards 2026.' },
     { heading: 'Dinner and celebration', detail: 'Dinner, good company and a toast to the year.' },
   ],
-  programmeNote: 'Full timings will be shared with invited guests.',
+  programmeNote: 'Full timings will be in the agenda, coming soon.',
 
-  themeLabel: 'Event theme',
+  /** The dress code is the evening's colours, announced with the first invitations. */
+  dressCode: 'Black, red (burgundy) and gold',
+  themeLabel: 'Dress code',
   theme: [
-    { name: 'Black', colour: '#050203' },
-    { name: 'Red (Burgundy)', colour: '#7d2124' },
-    { name: 'Gold', colour: '#c8a45d' },
+    { name: 'Black', colour: '#000000' },
+    { name: 'Red (Burgundy)', colour: '#7d1a26' },
+    { name: 'Gold', colour: '#c9a55f' },
   ],
 
-  // The velvet curtain that guests click to open before they see the site.
+  /**
+   * Photos of the hotel and the ballroom, shown below "The details" (made by scripts/venue-photos.py
+   * from the hotel's photos in design/venue/; each has a 2x file beside it). Set to null to hide.
+   */
+  venuePhotos: {
+    ballroom: { src: '/venue/ballroom.webp', width: 768, height: 512, alt: 'The Celestine Ballroom dressed for the gala: crystal chandeliers under gold-lit ceiling beams, black-draped tables with burgundy and white flowers, and an Imperial Excellence screen above the stage', label: 'The ballroom', caption: `Celestine Ballroom, Level 22` },
+    hotel: { src: '/venue/hotel.webp', width: 392, height: 392, alt: 'Cinnamon Life at City of Dreams on the water in Colombo at dusk', label: 'The hotel', caption: 'Cinnamon Life at City of Dreams' },
+  } as { ballroom: VenuePhoto; hotel: VenuePhoto } | null,
+
+  /** The agenda: published closer to the night. Until then the section says it is coming soon. */
+  agenda: [] as { time: string; item: string }[],
+
+  /** "Your way to the ballroom", from the route card. The hotel has still to confirm it. */
+  route: [
+    { icon: 'pin', heading: 'Arrive at Cinnamon Life at City of Dreams', detail: 'No. 01, Justice Akbar Mawatha, Colombo 02' },
+    { icon: 'lift', heading: 'Take the lifts to Level 22', detail: 'Follow the signs for the Celestine Ballroom' },
+    { icon: 'qr', heading: 'Check in at the reception desk', detail: 'Show your QR ticket and collect your table number' },
+    { icon: 'camera', heading: 'Photo wall, then the ballroom', detail: 'Doors to the Celestine Ballroom open at 6.30 pm' },
+  ],
+  routeNote: 'Route to be confirmed with the hotel',
+
+  /** The 2026 awards, in the order they appear on the awards pillar. */
+  awards: [
+    'Star of the Year',
+    'Outstanding Leadership Award',
+    'Employee of the Year',
+    'Rising Star of the Year',
+    'Student Support Excellence Award',
+    'Academic Instructor of the Year',
+    'Academic Excellence Award',
+    'Long Service Excellence Award',
+    'Digital Transformation Award',
+    'Innovation and Technology Excellence Award',
+    'Creative Excellence Award',
+    'Strategic Impact Award',
+    'People’s Choice Award',
+    'Team Player of the Year',
+    'Outstanding Contribution Award',
+    'Team Coordination & Delivery Excellence Award',
+    'Culture Champion Award',
+    'Emerging Leader Award',
+    'Adaptability & Resilience Award',
+  ],
+
+  // The crystal opening that guests click through before they see the site.
   curtain: {
     enabled: true,
     oncePerSession: true, // show it once per browser session; set to false to show it on every visit
-    hint: 'Open the curtain',
+    hint: 'Enter',
   },
 
   contactEmail: '', // optional: approved HR or event team address shown in the footer
@@ -59,3 +107,7 @@ export const event = {
 } as const;
 
 export type EventConfig = typeof event;
+export type VenuePhoto = { src: string; width: number; height: number; alt: string; label: string; caption: string };
+
+/** "Celestine Ballroom, Level 22, Cinnamon Life at City of Dreams, Colombo" */
+export const venueFull = `${event.ballroom}, ${event.level}, ${event.venue}, ${event.city}`;

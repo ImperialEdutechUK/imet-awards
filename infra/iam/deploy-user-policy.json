@@ -1,0 +1,35 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployThroughThisProjectsCdkRolesOnly",
+      "Effect": "Allow",
+      "Action": "sts:AssumeRole",
+      "Resource": "arn:aws:iam::174976254754:role/cdk-imetgala-*"
+    },
+    {
+      "Sid": "ProjectSecrets",
+      "Effect": "Allow",
+      "Action": ["ssm:PutParameter", "ssm:GetParameter", "ssm:GetParameters", "ssm:DeleteParameter", "ssm:AddTagsToResource"],
+      "Resource": "arn:aws:ssm:*:174976254754:parameter/imet-gala/*"
+    },
+    {
+      "Sid": "ReadDeploymentStatus",
+      "Effect": "Allow",
+      "Action": ["cloudformation:DescribeStacks", "cloudformation:DescribeStackEvents", "cloudformation:ListStacks", "sts:GetCallerIdentity"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadApiLogs",
+      "Effect": "Allow",
+      "Action": ["logs:FilterLogEvents", "logs:GetLogEvents", "logs:DescribeLogStreams", "logs:DescribeLogGroups"],
+      "Resource": ["arn:aws:logs:*:174976254754:log-group:ImetGala-*", "arn:aws:logs:*:174976254754:log-group:ImetGala-*:*"]
+    },
+    {
+      "Sid": "EmailAccountStatusAndProductionAccessRequest",
+      "Effect": "Allow",
+      "Action": ["ses:GetAccount", "ses:PutAccountDetails", "ses:GetEmailIdentity"],
+      "Resource": "*"
+    }
+  ]
+}

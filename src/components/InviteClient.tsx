@@ -1,166 +1,174 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { event } from '@/lib/event';
-import { forgetPass, isPassCode, readSavedPass, savePass } from '@/lib/guestPass';
+import { fetchGuest, findByEmail, forgetSavedPass, isPassCode, type SavedGuest } from '@/lib/guestPass';
+import { Icon } from './Brand';
+import { useIntroRevealed } from './CurtainIntro';
+import { CardViewer, InlineCard, useCardDownload, useCardImage, type CardViewerHandle } from './InvitationCard';
 import p from './portal.module.css';
 
-type Guest = { name: string; department?: string; seat?: string; rsvp?: string; receivedAt?: string };
-type Action = { action: 'rsvp'; answer: 'Yes' | 'No' } | { action: 'acknowledge' };
+type Guest = SavedGuest;
+
+/** Set when the guest leaves for the full-screen pass, so coming back does not open the card again. */
+const FROM_PASS = 'imet-from-pass';
 
 /**
- * A guest's personal RSVP page. The code in their link identifies the guest.
- * Once it has loaded, the code is remembered on the device so the guest can come back
- * from the home page without the email link.
+ * A guest's personal invitation page: their name, department and invitation card, which opens full
+ * screen as it loads. Guests arrive from the link in their email, or open the page from the website
+ * and type the email address HR invited them with. Nothing is remembered on the device. There is no
+ * RSVP: HR scans the QR pass on the card at the entrance.
  */
 export function InviteClient() {
-  const router = useRouter();
-  const token = useSearchParams().get('token') ?? '';
-  const valid = isPassCode(token);
-  // 'checking' until we have looked for a pass saved on this device.
-  const [saved, setSaved] = useState<'checking' | 'none' | 'found'>('checking');
+  const linkToken = useSearchParams().get('token') ?? '';
+  const fromLink = isPassCode(linkToken);
+  const [found, setFound] = useState<{ token: string; guest: Guest } | null>(null);
   const [guest, setGuest] = useState<Guest | null>(null);
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<{ text: string; bad?: boolean }>({ text: '' });
 
-  const request = useCallback(async (body?: Action): Promise<Guest> => {
-    const res = await fetch(body ? '/api/invite' : `/api/invite?token=${encodeURIComponent(token)}`, {
-      method: body ? 'POST' : 'GET',
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
-      body: body ? JSON.stringify({ token, ...body }) : undefined,
-      cache: 'no-store',
-    });
-    const data = await res.json().catch(() => ({ error: 'Unexpected server response' }));
-    if (!res.ok || !data.ok) throw new Error(data.error || 'Your details could not be loaded');
-    return data.guest as Guest;
-  }, [token]);
-
-  // Opened without a personal link: return to the pass saved on this device, if there is one.
-  useEffect(() => {
-    if (valid) return;
-    const remembered = readSavedPass();
-    if (remembered) {
-      setSaved('found');
-      router.replace(`/invite?token=${encodeURIComponent(remembered)}`);
-    } else {
-      setSaved('none');
-    }
-  }, [valid, router]);
+  // Passes saved on this device by earlier versions of the site are removed.
+  useEffect(() => { forgetSavedPass(); }, []);
 
   useEffect(() => {
-    if (!valid) return;
+    if (!fromLink) return;
     let live = true;
     setGuest(null); setError('');
-    request()
-      .then((g) => { if (live) { setGuest(g); savePass(token); } })
-      .catch((e: Error) => { if (live) { setError(e.message); if (readSavedPass() === token) forgetPass(); } });
+    fetchGuest(linkToken)
+      .then((g) => { if (live) setGuest(g); })
+      .catch((e: Error) => { if (live) setError(e.message); });
     return () => { live = false; };
-  }, [valid, request, token]);
+  }, [fromLink, linkToken]);
 
-  const removeFromDevice = () => {
-    forgetPass();
-    setGuest(null); setMessage({ text: '' }); setSaved('none');
-    router.replace('/invite');
-  };
-
-  const act = async (body: Action) => {
-    setBusy(true);
-    setMessage({ text: 'Saving your response…' });
-    try {
-      setGuest(await request(body));
-      setMessage({ text: body.action === 'acknowledge' ? 'Thank you. Receipt has been recorded.' : 'Thank you. Your response has been recorded.' });
-    } catch (e) {
-      setMessage({ text: (e as Error).message, bad: true });
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const waiting = !valid && saved !== 'none';
-  const problem = waiting ? '' : !valid ? 'Please open the personal link sent to you by email. Public registration is not available.' : error;
-  const rsvp = guest?.rsvp ?? '';
-  const seatingPlan = /^https:\/\//i.test(event.seatingPlanUrl) ? event.seatingPlanUrl : '';
+  const token = fromLink ? linkToken : found?.token ?? '';
+  const shown = fromLink ? guest : found?.guest ?? null;
 
   return (
     <>
       <div className={p.intro}>
-        <h1 className={p.title}>Your RSVP</h1>
+        <h1 className={p.title}>Your invitation</h1>
         <p className={p.meta}>
-          {event.dayText}, {event.dateText} · {event.timeText}
+          {event.dayText}, {event.dateText}
           <br />
-          {event.venue} {event.city}
+          {event.timeText}
+          <br />
+          {event.ballroom}, {event.level}
+          <br />
+          {event.venue}
         </p>
-        <p className={p.text}>This page is personal to you. Please keep the link private.</p>
+        {shown && <p className={p.text}>This page is personal to you. Please keep it private.</p>}
       </div>
 
       <div className={p.panel}>
-        {problem ? (
+        {fromLink && error ? (
           <div>
             <h2 className={p.errorTitle}>We could not find your details</h2>
-            <p className={p.text}>{problem}</p>
+            <p className={p.text}>{error}</p>
             <div className={p.actions}>
-              <Link href="/" className="btn btn-ghost">Return to the event website</Link>
+              <Link href="/invite" className="btn btn-gold"><Icon name="invite" size={19} />Find it with your email</Link>
+              <Link href="/" className="btn btn-ghost"><Icon name="back" size={19} />Return to the event website</Link>
             </div>
           </div>
-        ) : !guest ? (
+        ) : shown && token ? (
+          <GuestInvitation guest={shown} token={token} />
+        ) : fromLink ? (
           <div className={p.loading} role="status">
             <span className={p.spinner} />
             <span>Retrieving your details…</span>
           </div>
         ) : (
-          <div>
-            <p className={p.overline}>Reserved for</p>
-            <h2 className={p.name}>{guest.name}</h2>
-            <dl className={p.info}>
-              <div><dt>Department</dt><dd>{guest.department || 'Not specified'}</dd></div>
-              <div><dt>Seating</dt><dd>{guest.seat || 'To be shared by HR'}</dd></div>
-            </dl>
-            <p className={`${p.status} ${rsvp === 'Yes' ? p.confirmed : ''}`}>
-              {rsvp === 'Yes' ? 'Your attendance is confirmed. We look forward to welcoming you.'
-                : rsvp === 'No' ? 'Thank you for letting us know. Your response has been recorded.'
-                : 'Kindly confirm whether you will be attending.'}
-            </p>
-            <div className={p.actions}>
-              <button type="button" className="btn btn-gold" disabled={busy} onClick={() => act({ action: 'rsvp', answer: 'Yes' })}>
-                {rsvp === 'Yes' ? 'Attendance confirmed' : 'Yes, I will attend'}
-              </button>
-              <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => act({ action: 'rsvp', answer: 'No' })}>
-                {rsvp === 'No' ? 'Recorded: unable to attend' : 'Unable to attend'}
-              </button>
-              {!guest.receivedAt && (
-                <button type="button" className={`link-quiet ${p.ack}`} disabled={busy} onClick={() => act({ action: 'acknowledge' })}>
-                  I have received my invitation
-                </button>
-              )}
-            </div>
-
-            {rsvp === 'Yes' && (
-              <div className={p.pass}>
-                <p className={p.overline}>Your entry pass</p>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={p.qr} src={`/api/qr?token=${encodeURIComponent(token)}`} alt="Your personal QR entry pass" width={240} height={240} />
-                <p className={p.caption}>Please present this QR code to the check-in team on arrival. It is personal to you and should not be shared.</p>
-                <div className={p.actions}>
-                  <Link className="btn btn-wine" href={`/ticket?token=${encodeURIComponent(token)}`}>Open full-screen pass</Link>
-                  {seatingPlan && <a className={`link-quiet ${p.ack}`} href={seatingPlan} target="_blank" rel="noopener noreferrer">View the seating plan</a>}
-                </div>
-              </div>
-            )}
-          </div>
+          <FindByEmail onFound={setFound} />
         )}
       </div>
 
-      <p className={`${p.message} ${message.bad ? p.messageError : ''}`} role="status" aria-live="polite">{message.text}</p>
-      <p className={p.note}>For questions, or to update your details, please contact the HR or event team.</p>
-      {guest && (
+      {found && !fromLink && (
         <p className={p.note}>
-          Your pass is remembered on this device so you can return to it from the home page.{' '}
-          <button type="button" className="link-quiet" onClick={removeFromDevice}>Remove my pass from this device</button>
+          Not you?{' '}
+          <button type="button" className="link-quiet" onClick={() => setFound(null)}>Use a different email address</button>
         </p>
       )}
+      <p className={p.note}>Unable to attend, or need to update your details? Please contact HR directly.</p>
     </>
+  );
+}
+
+/** The guest types the email address HR invited them with, and their invitation opens. */
+function FindByEmail({ onFound }: { onFound: (f: { token: string; guest: Guest }) => void }) {
+  const [email, setEmail] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const input = useRef<HTMLInputElement>(null);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true); setError('');
+    try {
+      onFound(await findByEmail(email.trim()));
+    } catch (err) {
+      setError((err as Error).message);
+      input.current?.focus();
+    } finally { setBusy(false); }
+  };
+
+  return (
+    <form className={p.find} onSubmit={submit}>
+      <h2 className={p.findTitle}>Open your invitation</h2>
+      <p className={p.text}>Enter the email address your invitation was sent to, usually your office email.</p>
+      <div className={p.findField}>
+        <label htmlFor="invite-email">Email address</label>
+        <input ref={input} id="invite-email" type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck={false}
+          required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@imet.lk"
+          aria-invalid={error ? true : undefined} aria-describedby={error ? 'invite-email-error' : undefined} />
+      </div>
+      {error && <p id="invite-email-error" className={`${p.message} ${p.messageError}`} role="alert">{error}</p>}
+      <div className={p.actions}>
+        <button type="submit" className="btn btn-gold" disabled={busy}>
+          <Icon name="invite" size={19} />{busy ? 'Finding your invitation…' : 'View my invitation'}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function GuestInvitation({ guest, token }: { guest: Guest; token: string }) {
+  const revealed = useIntroRevealed();
+  const viewer = useRef<CardViewerHandle>(null);
+  const opened = useRef(false);
+  const image = useCardImage(guest.name, token);
+  const { busy, note, download } = useCardDownload(token, guest.name);
+  const seatingPlan = /^https:\/\//i.test(event.seatingPlanUrl) ? event.seatingPlanUrl : '';
+  const passHref = `/ticket?token=${encodeURIComponent(token)}`;
+  const leaveForPass = () => { try { sessionStorage.setItem(FROM_PASS, '1'); } catch { /* storage unavailable */ } };
+
+  // The card opens full screen as the page loads (after the curtain), but not when coming back from the pass.
+  useEffect(() => {
+    if (!revealed || opened.current) return;
+    opened.current = true;
+    let back = false;
+    try { back = sessionStorage.getItem(FROM_PASS) === '1'; sessionStorage.removeItem(FROM_PASS); } catch { /* storage unavailable */ }
+    if (!back) viewer.current?.open();
+  }, [revealed]);
+
+  return (
+    <div>
+      <h2 className={p.name}>{guest.name}</h2>
+      {guest.department && <p className={p.dept}>Department: {guest.department}</p>}
+
+      <InlineCard image={image} name={guest.name} onOpen={() => viewer.current?.open()} />
+      <p className={`${p.caption} ${p.cardCaption}`}>
+        Please show this card at the entrance, on your phone or printed. HR will scan its QR code and show you to
+        your table. It is personal to you and should not be shared.
+      </p>
+      <div className={p.actions}>
+        <Link className="btn btn-gold" href={passHref} onClick={leaveForPass}><Icon name="qr" size={19} />Open full-screen pass</Link>
+        <button type="button" className="btn btn-ghost" onClick={download} disabled={busy}><Icon name="download" size={19} />{busy ? 'Preparing…' : 'Download card'}</button>
+        {seatingPlan && <a className={`link-quiet ${p.ack}`} href={seatingPlan} target="_blank" rel="noopener noreferrer">View the seating plan</a>}
+      </div>
+      {note && <p className={p.message} role="status">{note}</p>}
+
+      <CardViewer ref={viewer} image={image} name={guest.name} token={token} onPass={leaveForPass} />
+    </div>
   );
 }

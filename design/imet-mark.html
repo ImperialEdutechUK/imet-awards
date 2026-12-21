@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  The iMET mark as it appears on the Crystal pieces: the official "iMET." letters (design/imet-logo-white.png:
+  design/imet-logo.png in white with the coral full stop) over "Imperial EduTech" set in Inter Bold, the face the logo's own line is
+  drawn in, at the logo's cap height. Rendered with a transparent background to design/imet-mark-crystal.png,
+  then scripts/crystal-assets.py scales it to public/brand/imet-mark.png.
+-->
+<html><head><meta charset="utf-8"><style>
+  @font-face { font-family: 'InterV'; src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+  html, body { margin: 0; background: transparent; }
+  .mark { position: relative; width: 2030px; height: 960px; }
+  .letters { position: absolute; left: 0; top: 0; width: 2030px; height: 630px; overflow: hidden; }
+  .letters img { display: block; }
+  .line { position: absolute; left: -2px; top: 662px; font-family: 'InterV'; font-weight: 700; font-size: 257px; line-height: 1; letter-spacing: -0.012em; color: #fff; white-space: nowrap; }
+</style></head><body>
+<div class="mark"><div class="letters"><img src="imet-logo-white.png" alt=""></div><div class="line">Imperial EduTech</div></div>
+<script>
+  // Fit the line to the width of the logo's own line (1990 px under the letters).
+  document.fonts.ready.then(() => { const l = document.querySelector('.line'); const w = l.getBoundingClientRect().width;
+    l.style.fontSize = (257 * 1990 / w) + 'px'; document.body.dataset.ready = '1'; });
+</script>
+</body></html>

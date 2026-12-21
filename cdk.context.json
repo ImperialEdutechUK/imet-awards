@@ -1,0 +1,18 @@
+{
+  "hosted-zone:account=174976254754:domainName=imperial.imet.lk:region=us-east-1": {
+    "Id": "/hostedzone/Z0813279383BWQTTRAQUL",
+    "Name": "imperial.imet.lk."
+  },
+  "hosted-zone:account=174976254754:domainName=imperial.imet.lk:region=eu-west-2": {
+    "Id": "/hostedzone/Z0813279383BWQTTRAQUL",
+    "Name": "imperial.imet.lk."
+  },
+  "hosted-zone:account=174976254754:domainName=awards.imet.lk:region=us-east-1": {
+    "Id": "/hostedzone/Z074061634UEXU2W21BX0",
+    "Name": "awards.imet.lk."
+  },
+  "hosted-zone:account=174976254754:domainName=awards.imet.lk:region=eu-west-2": {
+    "Id": "/hostedzone/Z074061634UEXU2W21BX0",
+    "Name": "awards.imet.lk."
+  }
+}

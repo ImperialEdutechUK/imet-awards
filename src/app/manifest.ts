@@ -1,16 +1,18 @@
 import type { MetadataRoute } from 'next';
 
-/** Lets entry staff install the check-in page on a phone's home screen. */
+export const dynamic = 'force-static';
+
+/** Lets HR add the check-in scanner to their phone's home screen, so it opens like an app (and offline). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Imperial Excellence Awards: Staff Check-in',
+    name: 'Imperial Excellence Awards & Gala: Check-in',
     short_name: 'iMET Check-in',
-    description: 'Staff-only QR check-in and attendance dashboard',
-    start_url: '/staff',
+    description: 'HR check-in at the entrance: scan a guest’s QR pass or find their name',
+    start_url: '/staff/checkin',
     scope: '/',
     display: 'standalone',
-    background_color: '#050203',
-    theme_color: '#050203',
+    background_color: '#000000',
+    theme_color: '#000000',
     icons: [
       { src: '/pwa-icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
       { src: '/pwa-icon.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },

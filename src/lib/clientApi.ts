@@ -6,6 +6,6 @@ export async function api<T = Record<string, unknown>>(path: string, method: 'GE
     body: data ? JSON.stringify(data) : undefined,
   });
   const body = await res.json().catch(() => ({ error: 'Unexpected server response' }));
-  if (!res.ok || !body.ok) throw Object.assign(new Error(body.error || 'Request failed'), { status: res.status });
+  if (!res.ok || !body.ok) throw Object.assign(new Error(body.error || 'Request failed'), { status: res.status, errors: body.errors });
   return body as T;
 }

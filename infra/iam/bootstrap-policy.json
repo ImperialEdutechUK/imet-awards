@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ToolkitStackOnly",
+      "Effect": "Allow",
+      "Action": "cloudformation:*",
+      "Resource": "arn:aws:cloudformation:*:174976254754:stack/CDKToolkit-imet-gala/*"
+    },
+    {
+      "Sid": "TemplateChecksNeedStar",
+      "Effect": "Allow",
+      "Action": ["cloudformation:ValidateTemplate", "cloudformation:GetTemplateSummary", "cloudformation:DescribeStacks"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ToolkitRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole", "iam:DeleteRole", "iam:GetRole", "iam:TagRole", "iam:UntagRole", "iam:PassRole",
+        "iam:PutRolePolicy", "iam:GetRolePolicy", "iam:DeleteRolePolicy", "iam:ListRolePolicies",
+        "iam:AttachRolePolicy", "iam:DetachRolePolicy", "iam:ListAttachedRolePolicies", "iam:UpdateAssumeRolePolicy"
+      ],
+      "Resource": "arn:aws:iam::174976254754:role/cdk-imetgala-*"
+    },
+    {
+      "Sid": "ReadTheExecutionPolicy",
+      "Effect": "Allow",
+      "Action": ["iam:GetPolicy", "iam:GetPolicyVersion"],
+      "Resource": "arn:aws:iam::174976254754:policy/imet-gala-cfn-exec"
+    },
+    {
+      "Sid": "ToolkitAssetBucket",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": ["arn:aws:s3:::cdk-imetgala-*", "arn:aws:s3:::cdk-imetgala-*/*"]
+    },
+    {
+      "Sid": "ToolkitImageRepository",
+      "Effect": "Allow",
+      "Action": "ecr:*",
+      "Resource": "arn:aws:ecr:*:174976254754:repository/cdk-imetgala-*"
+    },
+    {
+      "Sid": "ToolkitVersionParameter",
+      "Effect": "Allow",
+      "Action": ["ssm:PutParameter", "ssm:GetParameter", "ssm:GetParameters", "ssm:DeleteParameter", "ssm:AddTagsToResource", "ssm:RemoveTagsFromResource"],
+      "Resource": "arn:aws:ssm:*:174976254754:parameter/cdk-bootstrap/imetgala/*"
+    }
+  ]
+}
