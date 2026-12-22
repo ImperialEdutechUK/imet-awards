@@ -1,10 +1,10 @@
 /**
  * What HR's check-in scanner keeps on the phone, so it works with no internet at the venue:
- *  - the guest list (name, department, table, seat and check-in time; never emails or pass codes), and
+ *  - the guest list (name, department, table and check-in time; never emails or pass codes), and
  *  - the check-ins made on this phone that the server has not confirmed yet.
  * Guests are found by a hash of the pass code in their QR, the same hash the server makes.
  */
-export type RosterGuest = { id: string; name: string; department: string; table: string; seat: string; checkedInAt: string; test: boolean };
+export type RosterGuest = { id: string; name: string; department: string; table: string; checkedInAt: string; test: boolean };
 export type Roster = { savedAt: string; closesAt: string; guests: RosterGuest[] };
 export type Entry = { id: string; at: string; via: 'QR' | 'Name'; undo?: boolean };
 

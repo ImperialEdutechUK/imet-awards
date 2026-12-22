@@ -15,8 +15,8 @@ import type { Answers } from '../src/lib/survey';
 export type Guest = {
   /** name is the full name, used in emails and on the card; first and last name come from HR's file. */
   token: string; name: string; firstName?: string; lastName?: string; email: string; department: string;
-  /** Table number and seat number, as in HR's file. */
-  table?: string; seat: string;
+  /** Table number, as in HR's file. Guests have no seat number (older records may still hold an unused seat). */
+  table?: string; seat?: string;
   createdAt: string;
   invitedAt?: string;
   /** From the RSVP page, which has been removed: kept on older records, no longer read. */

@@ -1,9 +1,10 @@
 /**
  * Reads HR's guest list from a CSV or Excel file in the browser, before anything is saved.
  * The first row must hold column headings. Required: an email, and a name, either as First Name and
- * Last Name columns or as one Name column. Department, Table Number and Seat Number are optional.
+ * Last Name columns or as one Name column. Department and Table Number are optional. Guests have a table
+ * number only, no seat number: a Seat column in an older file is ignored.
  */
-export type UploadGuest = { name: string; firstName: string; lastName: string; email: string; department: string; table: string; seat: string };
+export type UploadGuest = { name: string; firstName: string; lastName: string; email: string; department: string; table: string };
 export type FileProblem = { row: number; text: string };
 export type GuestFile = { guests: UploadGuest[]; problems: FileProblem[]; columns: string[] };
 
@@ -15,10 +16,9 @@ const FIELDS: Record<keyof UploadGuest, string[]> = {
     'office email address', 'email office', 'email address office', 'email adress office', 'mail'],
   department: ['department', 'dept', 'team', 'division', 'unit'],
   table: ['table', 'table number', 'table no', 'table num'],
-  seat: ['seat', 'seat number', 'seat no', 'seat num'],
 };
 const LABELS: Record<keyof UploadGuest, string> = {
-  name: 'Name', firstName: 'First name', lastName: 'Last name', email: 'Email', department: 'Department', table: 'Table', seat: 'Seat',
+  name: 'Name', firstName: 'First name', lastName: 'Last name', email: 'Email', department: 'Department', table: 'Table',
 };
 const EMAIL_RE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
 
@@ -85,7 +85,7 @@ export async function readGuestFile(file: File): Promise<GuestFile> {
     const firstName = get('firstName'), lastName = get('lastName');
     const g: UploadGuest = {
       name: get('name') || `${firstName} ${lastName}`.trim(), firstName, lastName,
-      email: get('email').toLowerCase(), department: get('department'), table: get('table'), seat: get('seat'),
+      email: get('email').toLowerCase(), department: get('department'), table: get('table'),
     };
     if (!g.name && !g.email) return;
     if (!g.name) return problems.push({ row: line, text: `No name for ${g.email}` });

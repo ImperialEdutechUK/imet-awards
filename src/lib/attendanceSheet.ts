@@ -7,18 +7,18 @@
 const stamp = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
 
 export type SheetGuest = {
-  firstName: string; lastName: string; department: string; table: string; seat: string; email: string;
+  firstName: string; lastName: string; department: string; table: string; email: string;
   attendance: 'Present' | 'Not arrived' | 'Absent'; checkedInAt: string;
 };
 
-const HEADERS = ['First Name', 'Last Name', 'Department', 'Table Number', 'Seat Number', 'Email Address (Office)', 'Status', 'Check-in Time'];
-const WIDTHS = [18, 20, 24, 14, 13, 34, 13, 22];
+const HEADERS = ['First Name', 'Last Name', 'Department', 'Table Number', 'Email Address (Office)', 'Status', 'Check-in Time'];
+const WIDTHS = [18, 20, 30, 14, 40, 13, 22];
 
 export async function downloadAttendance(guests: SheetGuest[], filename: string) {
   const { default: writeXlsxFile } = await import('write-excel-file/universal-single-thread');
   const head = HEADERS.map((value) => ({ value, fontWeight: 'bold' as const }));
   const rows = guests.map((g) => [
-    g.firstName, g.lastName, g.department, g.table, g.seat, g.email,
+    g.firstName, g.lastName, g.department, g.table, g.email,
     // Before the cut-off, a guest who has not arrived yet is neither Present nor Absent.
     g.attendance,
     g.checkedInAt ? stamp.format(new Date(g.checkedInAt)) : '',

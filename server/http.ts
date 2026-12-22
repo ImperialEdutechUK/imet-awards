@@ -131,6 +131,7 @@ export async function handle(cfg: HttpConfig, req: Req): Promise<Res> {
       case 'POST guests':
         if (!staff()) return denied();
         if (body.action === 'import') return json(200, await app.importGuests(c, body.guests));
+        if (body.action === 'remove') return json(200, await app.removeGuest(c, body.email));
         if (body.action === 'invite') return json(200, await app.sendInvites(c, 40, deadline()));
         if (body.action === 'test') return json(200, await app.sendTestInvite(c, body));
         if (body.action === 'testWeekly') return json(200, await app.sendTestWeekly(c, body));

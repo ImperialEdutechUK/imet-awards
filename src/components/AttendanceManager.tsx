@@ -37,7 +37,7 @@ export function AttendanceManager({ counts, onRefresh }: { counts: Counts | null
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return (guests ?? []).filter((g) => (filter === 'all' || g.attendance === filter)
-      && (!q || [g.name, g.email, g.department, g.table, g.seat].some((v) => v.toLowerCase().includes(q))));
+      && (!q || [g.name, g.email, g.department, g.table].some((v) => v.toLowerCase().includes(q))));
   }, [guests, query, filter]);
 
   // Always from the latest list, so the sheet includes every check-in sent so far.
@@ -80,7 +80,7 @@ export function AttendanceManager({ counts, onRefresh }: { counts: Counts | null
           <div><dt>Absent</dt><dd className={counts?.absent ? s.figureBad : ''}>{counts ? counts.absent : '–'}</dd></div>
         </dl>
         <p>
-          The Excel sheet lists every guest with First Name, Last Name, Department, Table Number, Seat Number and Email Address
+          The Excel sheet lists every guest with First Name, Last Name, Department, Table Number and Email Address
           (Office), then their Status and Check-in Time. Guests not checked in by {closesAt ? formatWhen(closesAt) : 'the cut-off'} are
           marked Absent, here and in the sheet; until then they show as Not arrived.
         </p>
@@ -108,12 +108,12 @@ export function AttendanceManager({ counts, onRefresh }: { counts: Counts | null
           <>
             <div className={s.tableWrap}>
               <table className={s.table}>
-                <thead><tr><th>Name</th><th>Department</th><th>Table</th><th>Seat</th><th>Attendance</th></tr></thead>
+                <thead><tr><th>Name</th><th>Department</th><th>Table</th><th>Attendance</th></tr></thead>
                 <tbody>
                   {list.slice(0, shown).map((g) => (
                     <tr key={g.email}>
                       <td><strong>{g.name}</strong><small>{g.email}</small></td>
-                      <td>{g.department || '–'}</td><td>{g.table || '–'}</td><td>{g.seat || '–'}</td>
+                      <td>{g.department || '–'}</td><td>{g.table || '–'}</td>
                       <td><AttendanceTag guest={g} /></td>
                     </tr>
                   ))}

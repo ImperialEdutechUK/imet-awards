@@ -10,7 +10,7 @@ import s from './staff.module.css';
 export type Counts = { total: number; sent: number; pending: number; present: number; notArrived: number; absent: number; problems: number };
 export type Automation = { on: boolean; lastRun: string; lastResult: string; quotaLeft: number };
 export type Guest = {
-  name: string; firstName: string; lastName: string; email: string; department: string; table: string; seat: string;
+  name: string; firstName: string; lastName: string; email: string; department: string; table: string;
   invitedAt: string; error: string; attendance: 'Present' | 'Not arrived' | 'Absent'; checkedInAt: string; checkInVia: string;
 };
 type TestGuest = { email: string; name: string; invitedAt: string; checkedInAt: string; link: string };
@@ -38,6 +38,7 @@ export function GuestManager({ counts, onCounts, automation, onAutomation }: {
   const [guests, setGuests] = useState<Guest[] | null>(null);
   const [listNote, setListNote] = useState('');
   const [query, setQuery] = useState('');
+  const [removing, setRemoving] = useState('');
   const [shown, setShown] = useState(PAGE);
   const input = useRef<HTMLInputElement>(null);
 
@@ -77,6 +78,17 @@ export function GuestManager({ counts, onCounts, automation, onAutomation }: {
     } catch (e) {
       setFileNote({ bad: true, text: (e as Error).message });
     } finally { setBusy(''); }
+  };
+
+  // Takes one guest off the list, for example someone added only to try the system.
+  const remove = async (g: Guest) => {
+    setRemoving(''); setListNote(`Removing ${g.name}…`);
+    try {
+      const d = await api<{ removed: string; counts: Counts }>('guests', 'POST', { action: 'remove', email: g.email });
+      onCounts(d.counts);
+      setGuests((list) => list?.filter((x) => x.email !== g.email) ?? list);
+      setListNote(`Removed ${d.removed} from the guest list.`);
+    } catch (e) { setListNote((e as Error).message); }
   };
 
   const invite = async () => {
@@ -127,7 +139,7 @@ export function GuestManager({ counts, onCounts, automation, onAutomation }: {
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!guests) return [];
-    return q ? guests.filter((g) => [g.name, g.email, g.department, g.table, g.seat, g.attendance].some((v) => v.toLowerCase().includes(q))) : guests;
+    return q ? guests.filter((g) => [g.name, g.email, g.department, g.table, g.attendance].some((v) => v.toLowerCase().includes(q))) : guests;
   }, [guests, query]);
 
   const pending = counts?.pending ?? 0;
@@ -136,7 +148,7 @@ export function GuestManager({ counts, onCounts, automation, onAutomation }: {
     <div className={s.stack}>
       <section className={s.card} aria-labelledby="upload-title">
         <h2 id="upload-title">Upload the guest list</h2>
-        <p>Upload a CSV or Excel file with First Name, Last Name and Email Address (Office) columns (one Name column also works). Department, Table Number and Seat Number are optional. Guests already on the list are matched by email and updated, never added twice.</p>
+        <p>Upload a CSV or Excel file with First Name, Last Name and Email Address (Office) columns (one Name column also works). Department and Table Number are optional (there are no seat numbers). Guests already on the list are matched by email and updated, never added twice.</p>
 
         <label
           className={`${s.drop} ${dragging ? s.dropActive : ''}`}
@@ -161,12 +173,12 @@ export function GuestManager({ counts, onCounts, automation, onAutomation }: {
             </p>
             <div className={s.tableWrap}>
               <table className={s.table}>
-                <thead><tr><th>First name</th><th>Last name</th><th>Email</th><th>Department</th><th>Table</th><th>Seat</th></tr></thead>
+                <thead><tr><th>First name</th><th>Last name</th><th>Email</th><th>Department</th><th>Table</th></tr></thead>
                 <tbody>
                   {file.guests.slice(0, 5).map((g) => (
                     <tr key={g.email}>
                       <td>{g.firstName || g.name}</td><td>{g.lastName || '–'}</td><td>{g.email}</td>
-                      <td>{g.department || '–'}</td><td>{g.table || '–'}</td><td>{g.seat || '–'}</td>
+                      <td>{g.department || '–'}</td><td>{g.table || '–'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -280,6 +292,7 @@ export function GuestManager({ counts, onCounts, automation, onAutomation }: {
             <button type="button" className="link-quiet" onClick={loadGuests}>Refresh</button>
           </div>
         </div>
+        {guests && listNote && <p className={s.hint} role="status">{listNote}</p>}
         {!guests ? (
           <p className={s.hint}>{listNote || 'Loading the guest list…'}</p>
         ) : guests.length < 1 ? (
@@ -288,20 +301,30 @@ export function GuestManager({ counts, onCounts, automation, onAutomation }: {
           <>
             <div className={s.tableWrap}>
               <table className={s.table}>
-                <thead><tr><th>Name</th><th>Department</th><th>Table</th><th>Seat</th><th>Invitation</th><th>Attendance</th></tr></thead>
+                <thead><tr><th>Name</th><th>Department</th><th>Table</th><th>Invitation</th><th>Attendance</th><th><span className="visually-hidden">Remove</span></th></tr></thead>
                 <tbody>
                   {list.slice(0, shown).map((g) => (
                     <tr key={g.email}>
                       <td><strong>{g.name}</strong><small>{g.email}</small></td>
                       <td>{g.department || '–'}</td>
                       <td>{g.table || '–'}</td>
-                      <td>{g.seat || '–'}</td>
                       <td>
                         {g.error ? <span className={`${s.tag} ${s.tagBad}`} title={g.error}>Email failed</span>
                           : g.invitedAt ? <span className={s.tag}>Sent {formatShort(g.invitedAt)}</span>
                           : <span className={`${s.tag} ${s.tagQuiet}`}>Not sent</span>}
                       </td>
                       <td><AttendanceTag guest={g} /></td>
+                      <td>
+                        {removing === g.email ? (
+                          <span className={s.removeConfirm}>
+                            Remove {g.firstName || g.name}?
+                            <button type="button" className="link-quiet" onClick={() => remove(g)}>Yes, remove</button>
+                            <button type="button" className="link-quiet" onClick={() => setRemoving('')}>Keep</button>
+                          </span>
+                        ) : (
+                          <button type="button" className="link-quiet" onClick={() => setRemoving(g.email)}>Remove</button>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

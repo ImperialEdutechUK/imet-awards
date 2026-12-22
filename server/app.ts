@@ -51,13 +51,13 @@ const nameParts = (g: Guest) => {
 export async function guestList(c: Ctx) {
   const g = await realGuests(c);
   return { ok: true, attendanceClosesAt: c.event.attendanceClosesISO, guests: g.map((x) => ({
-    name: x.name, ...nameParts(x), email: x.email, department: x.department, table: x.table ?? '', seat: x.seat,
+    name: x.name, ...nameParts(x), email: x.email, department: x.department, table: x.table ?? '',
     invitedAt: x.invitedAt ?? '', error: x.lastError ?? '',
     attendance: attendanceOf(c, x), checkedInAt: x.checkedInAt ?? '', checkInVia: x.checkInVia ?? '',
   })) };
 }
 
-/** Adds new guests; guests already on the list (matched by email) get their name, department, table and seat updated. */
+/** Adds new guests; guests already on the list (matched by email) get their name, department and table updated. */
 export async function importGuests(c: Ctx, input: unknown) {
   const list = Array.isArray(input) ? input.slice(0, 2000) : [];
   if (!list.length) throw new AppError('The file has no guests in it.');
@@ -73,24 +73,40 @@ export async function importGuests(c: Ctx, input: unknown) {
       const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
       const firstName = clip(r.firstName, 60), lastName = clip(r.lastName, 60);
       const name = clip(r.name, 120) || clip(`${firstName} ${lastName}`, 120), email = clip(r.email, 200).toLowerCase();
-      const department = clip(r.department, 120), table = clip(r.table, 40), seat = clip(r.seat, 40);
+      const department = clip(r.department, 120), table = clip(r.table, 40);
       if (!name || !EMAIL_RE.test(email) || seen.has(email)) { skipped++; return; }
       seen.add(email);
       const old = byEmail.get(email);
       if (old) {
         const next: Guest = { ...old, name, firstName: firstName || old.firstName, lastName: lastName || old.lastName,
-          department: department || old.department, table: table || old.table, seat: seat || old.seat };
-        const fields = ['name', 'firstName', 'lastName', 'department', 'table', 'seat'] as const;
+          department: department || old.department, table: table || old.table };
+        const fields = ['name', 'firstName', 'lastName', 'department', 'table'] as const;
         if (fields.some((f) => (next[f] ?? '') !== (old[f] ?? ''))) { writes.push(next); updated++; }
         else unchanged++;
         return;
       }
       // createdAt keeps the upload's row order when the list is shown.
-      writes.push({ token: newToken(), name, firstName, lastName, email, department, table, seat, createdAt: `${stamp}#${String(i).padStart(5, '0')}` });
+      writes.push({ token: newToken(), name, firstName, lastName, email, department, table, createdAt: `${stamp}#${String(i).padStart(5, '0')}` });
       added++;
     });
     await c.store.putGuests(writes);
     return { ok: true, added, updated, unchanged, skipped, counts: (await summary(c)).counts };
+  } finally { await c.store.unlock('guests'); }
+}
+
+/**
+ * Takes a guest off the list (matched by email), with their invitation, pass and check-in: their old card's QR
+ * code stops working. Uploading them again adds them as a new, not yet invited guest. Test guests are left alone.
+ */
+export async function removeGuest(c: Ctx, email: unknown) {
+  const e = clip(email, 200).toLowerCase();
+  if (!EMAIL_RE.test(e)) throw new AppError('Choose a guest to remove.');
+  if (!(await c.store.lock('guests', LOCK_MS))) throw new AppError('Another upload or send is in progress. Try again in a minute.', 409);
+  try {
+    const gone = (await realGuests(c)).filter((g) => g.email.toLowerCase() === e);
+    if (!gone.length) throw new AppError(`${e} is not on the guest list.`, 404);
+    for (const g of gone) await c.store.deleteGuest(g.token);
+    return { ok: true, removed: gone[0].name, counts: (await summary(c)).counts };
   } finally { await c.store.unlock('guests'); }
 }
 
@@ -99,7 +115,7 @@ export async function lookup(c: Ctx, token: string) {
   if (!g) throw new AppError('Invitation not found. Contact HR.', 404);
   return { ok: true, guest: publicGuest(g) };
 }
-const publicGuest = (g: Guest) => ({ name: g.name, department: g.department, table: g.table ?? '', seat: g.seat });
+const publicGuest = (g: Guest) => ({ name: g.name, department: g.department, table: g.table ?? '' });
 
 /**
  * A guest opens their invitation on the website by typing the email address HR invited them with
@@ -145,7 +161,7 @@ const CHECKIN_ID_RE = /^[a-f0-9]{24}$/;
 export async function checkinList(c: Ctx) {
   const all = await c.store.listGuests();
   return { ok: true, serverTime: iso(c), attendanceClosesAt: c.event.attendanceClosesISO, guests: all.map((g) => ({
-    id: checkinId(g.token), name: g.name, department: g.department, table: g.table ?? '', seat: g.seat,
+    id: checkinId(g.token), name: g.name, department: g.department, table: g.table ?? '',
     checkedInAt: g.checkedInAt ?? '', test: Boolean(g.test),
   })) };
 }
@@ -246,7 +262,7 @@ async function testGuest(c: Ctx, input: unknown) {
   const all = await c.store.listGuests();
   let g = all.find((x) => x.test && x.email === email);
   if (!g) {
-    g = { token: newToken(), name, email, department: 'Test department', table: '1 (sample)', seat: '1 (sample)', createdAt: iso(c), test: true };
+    g = { token: newToken(), name, email, department: 'Test department', table: '1 (sample)', createdAt: iso(c), test: true };
     await c.store.putGuests([g]);
   } else if (g.name !== name) {
     g = { ...g, name }; await c.store.updateGuest(g.token, { name });

@@ -12,7 +12,7 @@ import p from './portal.module.css';
 export function TicketClient() {
   const token = useSearchParams().get('token') ?? '';
   const valid = isPassCode(token);
-  const [guest, setGuest] = useState<{ name: string; table?: string; seat?: string } | null>(null);
+  const [guest, setGuest] = useState<{ name: string; table?: string } | null>(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function TicketClient() {
       ) : (
         <>
           <PassQr className={`${p.qr} ${p.qrLarge}`} token={token} size={320} />
-          <p className={p.status}>{guest.table ? `Table ${guest.table}${guest.seat ? ` · Seat ${guest.seat}` : ''}` : 'HR will show you to your table at the entrance.'}</p>
+          <p className={p.status}>{guest.table ? `Table ${guest.table}` : 'HR will show you to your table at the entrance.'}</p>
           <p className={p.caption}>Show this code at the entrance for HR to scan. Your pass is personal and should not be shared.</p>
         </>
       )}

@@ -10,6 +10,19 @@ const HOLD_MS = 5200; // how long each award stays on the wall
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
+ * Shrinks the award's name only if its longest word is wider than the wall, so a long word such as
+ * TRANSFORMATION is never cut off on a phone (or under a larger text setting). Names that fit keep
+ * their size from the stylesheet.
+ */
+function fitName(el: HTMLElement) {
+  el.style.fontSize = '';
+  const room = el.clientWidth;
+  let widest = 0;
+  el.querySelectorAll<HTMLElement>(`.${r.wordInner}`).forEach((w) => { widest = Math.max(widest, w.offsetWidth); });
+  if (room > 0 && widest > room) el.style.fontSize = `${(parseFloat(getComputedStyle(el).fontSize) * room / widest) * 0.97}px`;
+}
+
+/**
  * The awards reel: the nineteen 2026 awards cycle across the section like the ballroom's LED wall,
  * each name set in big gold capitals over a photograph that suits it, across the full width of the
  * section. Hovering holds it; it runs only while on screen. Under reduced motion the
@@ -24,6 +37,16 @@ export function AwardsReel() {
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const reel = useRef<HTMLDivElement>(null);
+  const nameEl = useRef<HTMLElement | null>(null);
+
+  // Fit again when the width changes or the web font arrives, since either changes the words' widths.
+  useEffect(() => {
+    const refit = () => { if (nameEl.current) fitName(nameEl.current); };
+    window.addEventListener('resize', refit);
+    document.fonts?.ready.then(refit);
+    document.fonts?.addEventListener('loadingdone', refit);
+    return () => { window.removeEventListener('resize', refit); document.fonts?.removeEventListener('loadingdone', refit); };
+  }, []);
 
   useEffect(() => {
     const el = reel.current;
@@ -109,6 +132,7 @@ export function AwardsReel() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={name}
+              ref={(el: HTMLParagraphElement | null) => { if (el) { nameEl.current = el; fitName(el); } }}
               className={`${r.name} ${long ? r.long : ''}`}
               initial="hidden"
               animate="show"

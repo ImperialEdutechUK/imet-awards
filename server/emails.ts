@@ -185,12 +185,13 @@ export const inviteEmail = (ev: EventInfo, g: Guest) => build(g.email, `You are 
 }, ev, g);
 
 export function reminderEmail(ev: EventInfo, g: Guest, days: number) {
-  const lead = days === 1 ? 'Tomorrow is the night' : `${days} days to go`;
+  const lead = days === 1 ? 'Tomorrow night is the night' : `${days} days to go`;
   return build(g.email, `${lead} | ${ev.title}`, {
     masthead: 'compact', heading: lead, person: g.name,
-    paras: [days === 1 ? 'We look forward to welcoming you tomorrow evening.' : 'The evening is getting closer and we look forward to celebrating with you.',
-      days === 1 ? 'Your invitation card is attached again. Please have its QR code ready at the reception desk, on your phone or printed.'
-        : 'Your invitation card has your QR pass, which HR will scan at the reception desk.'],
+    paras: [days === 1 ? 'The outfit is chosen (right?), the ballroom is dressed and the trophies have been polished to a blinding shine. All that is missing is you.'
+        : 'The evening is creeping closer, and the excitement in the office is becoming hard to hide.',
+      days === 1 ? 'Your invitation card is attached once more. Keep its QR code ready on your phone or printed, so HR can scan you in and you can get straight to the good part.'
+        : 'Your invitation card holds your QR pass: it is your ticket in, so keep it handy for the scan at reception.'],
     details: true, route: days === 1,
     button: { text: 'Open invitation', url: inviteUrl(ev, g) },
     footnote: 'This message is personal to you.',
@@ -215,18 +216,24 @@ export const surveyEmail = (ev: EventInfo, g: Guest, survey: { title: string; me
 type Week = { title: string; paras: string[]; swatches?: boolean; route?: boolean };
 /** One theme per Monday, chosen by how many weeks are left, so each week's email reads differently. */
 const WEEKS: Week[] = [
-  { title: 'This Saturday', route: true,
-    paras: ['This is the final week. On Saturday evening we come together in the Celestine Ballroom to celebrate the people who made 2026 a year to remember.', 'Plan your evening, pick your outfit and get ready for a night of recognition, dinner and celebration.'] },
-  { title: 'Almost here',
-    paras: ['Two Saturdays from now, the doors open on the evening of the year, on Level 22 of Cinnamon Life at City of Dreams.', 'There will be awards, dinner and celebration, with the people you work with every day.'] },
+  { title: 'Yes, this Saturday', route: true,
+    paras: ['This is the last Monday email, we promise. On Saturday evening the Celestine Ballroom fills up with the people who made 2026 worth celebrating, and you are one of them.',
+      'Press the outfit, charge your phone (your pass lives on it) and leave the Monday-morning face at home.'] },
+  { title: 'Two Saturdays and counting',
+    paras: ['Two Saturdays from now, Level 22 of Cinnamon Life gets a lot more glamorous. We have checked: the lifts go all the way up.',
+      'Awards, dinner and a dance floor that has been waiting all year. Your colleagues will be there too, looking suspiciously well dressed.'] },
   { title: 'Who will take the stage?',
-    paras: ['Nineteen Imperial Excellence Awards will be presented on the night, for the people behind our best work of 2026.', 'Someone you work with could be called up on stage. Be in the room when they are.'] },
-  { title: 'Plan your look', swatches: true,
-    paras: ['The dress code for the evening is black, red (burgundy) and gold.', 'It is a night to dress up, so start planning your outfit now.'] },
+    paras: ['Nineteen awards. Nineteen envelopes. A room full of people pretending not to be nervous.',
+      'It could be the person who sits next to you. It could be you. Either way, you will want a good seat when the name is called.'] },
+  { title: 'Dress to impress (yourself)', swatches: true,
+    paras: ['Black, burgundy and gold: the official colours of the evening, and, conveniently, of looking fabulous.',
+      'You have a few weeks, which is just enough time to try on everything you own and then buy something new anyway.'] },
   { title: 'Remember last year?',
-    paras: ['Last year the gala was a night to remember. This year, it is your turn to make the memories.', 'Awards, dinner and celebration: the evening is taking shape.'] },
-  { title: 'The countdown begins',
-    paras: ['The Imperial Excellence Awards & Gala is on its way: one evening to recognise, celebrate and enjoy the year together.', 'Mark the date in your calendar. We will be counting down with you every Monday.'] },
+    paras: ['Last year gave us the photos we still scroll past at lunch. This year, you get to make the new ones.',
+      'Same sparkle, new stories. The awards are lined up, the dinner is planned and the playlist is being argued about.'] },
+  { title: 'Clear your Saturday',
+    paras: ['Something sparkly is heading your way: the Imperial Excellence Awards & Gala, one evening to celebrate the year we have all had.',
+      'Put the date in your calendar now, before anything else claims it. We will be back every Monday to count down with you.'] },
 ];
 export const weekFor = (days: number) => WEEKS[Math.min(WEEKS.length, Math.max(1, Math.ceil(days / 7))) - 1];
 
@@ -236,11 +243,11 @@ export function weeklyEmail(ev: EventInfo, g: Guest, days: number) {
   const swatches = w.swatches ? `<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:6px auto 10px"><tr>${ev.theme.map((t) => swatch(t.name, t.colour)).join('')}</tr></table>` : '';
   return build(g.email, `${days} days to go: ${w.title.toLowerCase()} | ${ev.title}`, {
     masthead: 'compact', countdown: days, heading: w.title, person: g.name,
-    paras: [...w.paras, 'Your invitation card has your QR pass, which HR will scan at the reception desk.'],
+    paras: [...w.paras, 'Your invitation card holds your QR pass: it is your ticket in, so keep it handy for the scan at reception.'],
     extraHtml: swatches || undefined, route: w.route,
     extraText: `${days} days to go. ${ev.dateText}, from ${ev.startTime}, ${ev.venue}. Dress code: ${ev.dressCode}.`,
     button: { text: 'Open invitation', url: inviteUrl(ev, g) },
-    footnote: 'A countdown email arrives every Monday until the event.',
+    footnote: 'A countdown email arrives every Monday until the big night. Think of it as a very well-dressed alarm clock.',
   }, ev);
 }
 

@@ -39,28 +39,37 @@ async function main() {
   assert.match(login.res.cookies![0], /HttpOnly; SameSite=Strict; Max-Age=604800; Secure/);
   cookie = /evt_admin=([^;]+)/.exec(login.res.cookies![0])![1];
 
-  // 1. Upload: adds, de-duplicates, skips bad rows; re-upload updates instead of duplicating.
+  // 1. Upload: adds, de-duplicates, skips bad rows; re-upload updates instead of duplicating. Guests have a table, no seat.
   let r = (await call('POST', '/api/guests', { action: 'import', guests: [
-    { firstName: 'Jane', lastName: 'Perera', email: 'Jane.Perera@example.com', department: 'Finance', table: '3', seat: 'A12' },
-    { name: 'Ruwan Silva', email: 'ruwan@example.com', department: 'Engineering', seat: '' },
+    { firstName: 'Jane', lastName: 'Perera', email: 'Jane.Perera@example.com', department: 'Finance', table: '3', seat: 'A12' }, // a seat sent by an older page is ignored
+    { name: 'Ruwan Silva', email: 'ruwan@example.com', department: 'Engineering' },
     { name: 'Dup', email: 'jane.perera@example.com' }, { name: '', email: 'x@example.com' }, { name: 'Bad', email: 'nope' },
     { name: '=HYPERLINK("x")', email: 'formula@example.com' }, { name: 'Will Fail', email: 'fail@example.com' },
   ] })).data;
   assert.deepEqual([r.added, r.updated, r.skipped], [4, 0, 3]);
-  r = (await call('POST', '/api/guests', { action: 'import', guests: [{ name: 'Ruwan Silva', email: 'RUWAN@example.com', seat: 'B4' }] })).data;
+  r = (await call('POST', '/api/guests', { action: 'import', guests: [{ name: 'Ruwan Silva', email: 'RUWAN@example.com', table: '5' }] })).data;
   assert.deepEqual([r.added, r.updated, r.counts.total], [0, 1, 4]);
   const list = (await call('GET', '/api/guests')).data.guests;
   assert.equal(list[0].name, 'Jane Perera', 'upload order kept; full name from first and last name');
-  assert.deepEqual([list[0].firstName, list[0].lastName, list[0].table, list[0].seat], ['Jane', 'Perera', '3', 'A12']);
+  assert.deepEqual([list[0].firstName, list[0].lastName, list[0].table, list[0].seat], ['Jane', 'Perera', '3', undefined]);
+  assert.ok(!(await store.listGuests()).some((g) => g.seat), 'no seat is stored');
   assert.deepEqual([list[1].firstName, list[1].lastName], ['Ruwan', 'Silva'], 'one Name column is split for the sheet');
   assert.equal(list.find((g: { email: string }) => g.email === 'ruwan@example.com').department, 'Engineering', 'blank keeps old department');
   const tok = async (email: string) => (await store.listGuests()).find((g) => g.email === email)!.token;
+  // A guest added only to try the system can be taken off the list; uploading them again adds them afresh.
+  await call('POST', '/api/guests', { action: 'import', guests: [{ name: 'Trial Person', email: 'trial@example.com', table: '9' }] });
+  await store.updateGuest(await tok('trial@example.com'), { checkedInAt: '2027-01-09T13:00:00.000Z', invitedAt: '2026-12-20T10:00:00.000Z' });
+  r = (await call('POST', '/api/guests', { action: 'remove', email: 'TRIAL@example.com' })).data;
+  assert.deepEqual([r.removed, r.counts.total], ['Trial Person', 4]);
+  assert.ok(!(await store.listGuests()).some((g) => g.email === 'trial@example.com'), 'removed with their check-in');
+  assert.equal((await call('POST', '/api/guests', { action: 'remove', email: 'trial@example.com' })).status, 404);
+  assert.equal((await call('POST', '/api/guests', { action: 'remove', email: 'jane.perera@example.com' }, { cookies: {} })).status, 401, 'staff only');
 
   // 2. Invitations: one bad address fails and is reported; QR embedded; names escaped.
   r = (await call('POST', '/api/guests', { action: 'invite' })).data;
   assert.deepEqual([r.sent, r.failed, r.remaining, r.counts.problems], [3, 1, 1, 1]);
   const invite = mailer.sent.find((m) => m.to === 'jane.perera@example.com')!;
-  // A short notice; the details, seat and QR pass are on the attached PDF card.
+  // A short notice; the details and QR pass are on the attached PDF card.
   assert.match(invite.subject, /^You are invited/);
   assert.ok(invite.html.includes('Open invitation') && invite.html.includes('/invite?token=') && !invite.html.includes('/api/card') && invite.html.includes('Cinnamon Life') && invite.html.includes('January'));
   const pdf = invite.attachments?.[0];
@@ -83,7 +92,7 @@ async function main() {
 
   // Guest side: lookup, QR image, bad tokens. There is no RSVP any more.
   const janeLookup = (await call('GET', `/api/invite?token=${await tok('jane.perera@example.com')}`)).data.guest;
-  assert.deepEqual([janeLookup.table, janeLookup.seat, janeLookup.rsvp], ['3', 'A12', undefined]);
+  assert.deepEqual([janeLookup.table, janeLookup.seat, janeLookup.rsvp], ['3', undefined, undefined]);
   assert.equal((await call('GET', '/api/invite?token=bad')).status, 400);
   assert.equal((await call('GET', `/api/invite?token=${'0'.repeat(32)}`)).status, 404);
   assert.equal((await call('POST', '/api/invite', { token: await tok('ruwan@example.com'), action: 'rsvp', answer: 'No' })).status, 404, 'declining is gone');
@@ -108,7 +117,7 @@ async function main() {
   assert.match(testMail.subject, /^\[Test\] You are invited/); assert.ok(testMail.attachments?.length, 'invitation card attached');
   assert.ok(testMail.html.includes('Dear Nandika'));
   const testToken = /token=([a-f0-9]{32})/.exec(testMail.text)![1];
-  assert.equal((await call('GET', `/api/invite?token=${testToken}`)).data.guest.seat, '1 (sample)', 'link works');
+  assert.equal((await call('GET', `/api/invite?token=${testToken}`)).data.guest.table, '1 (sample)', 'link works');
   assert.deepEqual((await call('GET', '/api/summary')).data.counts, countsBefore, 'not counted');
   assert.ok(!(await call('GET', '/api/guests')).data.guests.some((g: { email: string }) => g.email === 'tester@example.com'), 'not in the guest list');
   t = (await call('POST', '/api/guests', { action: 'test', email: 'tester@example.com', name: 'Nandika' })).data;
@@ -131,9 +140,9 @@ async function main() {
   await app.hourly(ctx, far());
   const rem = mailer.sent.slice(before);
   assert.deepEqual(rem.map((m) => m.to).sort(), ['formula@example.com', 'jane.perera@example.com', 'ruwan@example.com'], 'every invited guest');
-  assert.ok(rem[0].subject.startsWith('12 days to go: almost here'), rem[0].subject);
+  assert.ok(rem[0].subject.startsWith('12 days to go: two saturdays and counting'), rem[0].subject);
   // The Monday emails carry nothing Outlook can block: no pictures and no web fonts.
-  assert.ok(rem[0].html.includes('days to go') && rem[0].html.includes('Almost here'));
+  assert.ok(rem[0].html.includes('days to go') && rem[0].html.includes('Two Saturdays and counting'));
   assert.ok(!/<img|cid:|@font-face|url\(|background="/.test(rem[0].html), 'no pictures, backdrops or web fonts');
   assert.equal(rem[0].inline, undefined);
   assert.ok(rem.every((m) => m.html.includes('Open invitation') && !/reply/i.test(m.html.replace('do not reply', ''))), 'everyone gets the card button; no one is asked to reply');
@@ -148,7 +157,7 @@ async function main() {
   clock = Date.parse('2027-01-04T10:00:00+05:30'); before = mailer.sent.length;
   await app.hourly(ctx, far());
   assert.deepEqual(mailer.sent.slice(before).map((m) => m.subject.split(':')[0]), ['5 days to go', '5 days to go', '5 days to go'], 'the last Monday');
-  assert.ok(mailer.sent.at(-1)!.subject.includes('this saturday'));
+  assert.ok(mailer.sent.at(-1)!.subject.includes('yes, this saturday'));
   clock = Date.parse('2027-01-02T02:00:00+05:30'); before = mailer.sent.length;
   await app.hourly(ctx, far()); assert.equal(mailer.sent.length, before, 'quiet at night');
   clock = Date.parse('2027-01-08T09:30:00+05:30');

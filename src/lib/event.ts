@@ -57,7 +57,7 @@ export const event = {
    */
   venuePhotos: {
     ballroom: { src: '/venue/ballroom.webp', width: 768, height: 512, alt: 'The Celestine Ballroom dressed for the gala: crystal chandeliers under gold-lit ceiling beams, black-draped tables with burgundy and white flowers, and an Imperial Excellence screen above the stage', label: 'The ballroom', caption: `Celestine Ballroom, Level 22` },
-    hotel: { src: '/venue/hotel.webp', width: 392, height: 392, alt: 'Cinnamon Life at City of Dreams on the water in Colombo at dusk', label: 'The hotel', caption: 'Cinnamon Life at City of Dreams' },
+    hotel: { src: '/venue/hotel.webp', width: 392, height: 392, has3x: true, alt: 'Cinnamon Life at City of Dreams on the water in Colombo at dusk', label: 'The hotel', caption: 'Cinnamon Life at City of Dreams' },
   } as { ballroom: VenuePhoto; hotel: VenuePhoto } | null,
 
   /** The agenda: published closer to the night. Until then the section says it is coming soon. */
@@ -107,7 +107,7 @@ export const event = {
 } as const;
 
 export type EventConfig = typeof event;
-export type VenuePhoto = { src: string; width: number; height: number; alt: string; label: string; caption: string };
+export type VenuePhoto = { src: string; width: number; height: number; alt: string; label: string; caption: string; has3x?: boolean };
 
 /** "Celestine Ballroom, Level 22, Cinnamon Life at City of Dreams, Colombo" */
 export const venueFull = `${event.ballroom}, ${event.level}, ${event.venue}, ${event.city}`;

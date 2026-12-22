@@ -143,4 +143,5 @@
 .testList li > span { display: grid; flex: 1; min-width: 180px; }
 .testList strong { font-weight: 600; color: var(--champagne); overflow-wrap: anywhere; }
 .testList small { font-size: 13.5px; color: var(--text-soft); }
+.removeConfirm { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--text-soft); }
 @media (max-width: 1100px) { .testRow { grid-template-columns: 1fr; } }

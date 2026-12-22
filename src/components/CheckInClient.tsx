@@ -256,10 +256,10 @@ export function CheckInClient() {
   const saveBackup = () => {
     const byId = new Map((roster?.guests ?? []).map((g) => [g.id, g]));
     downloadCsv(`Unsent check-ins ${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.csv`, [
-      ['Name', 'Department', 'Table', 'Seat', 'Action', 'Time', 'How'],
+      ['Name', 'Department', 'Table', 'Action', 'Time', 'How'],
       ...readQueue().map((e) => {
         const g = byId.get(e.id);
-        return [g?.name ?? e.id, g?.department ?? '', g?.table ?? '', g?.seat ?? '', e.undo ? 'Check-in undone' : 'Checked in', dayClock.format(new Date(e.at)), e.undo ? '' : e.via];
+        return [g?.name ?? e.id, g?.department ?? '', g?.table ?? '', e.undo ? 'Check-in undone' : 'Checked in', dayClock.format(new Date(e.at)), e.undo ? '' : e.via];
       }),
     ]);
   };
@@ -350,7 +350,6 @@ export function CheckInClient() {
               <strong>{result.guest.table || '–'}</strong>
             </div>
             <dl className={c.facts}>
-              <div><dt>Seat</dt><dd>{result.guest.seat || '–'}</dd></div>
               <div><dt>Department</dt><dd>{result.guest.department || '–'}</dd></div>
             </dl>
             <div className={c.resultActions}>
@@ -389,7 +388,7 @@ export function CheckInClient() {
         picked ? (
           <div className={c.confirm}>
             <p className={c.resultName}>{picked.name}</p>
-            <p className={c.confirmMeta}>{picked.department || 'No department'} · Table {picked.table || '–'}{picked.seat ? ` · Seat ${picked.seat}` : ''}</p>
+            <p className={c.confirmMeta}>{picked.department || 'No department'} · Table {picked.table || '–'}</p>
             <div className={c.resultActions}>
               <button type="button" className="btn btn-gold btn-block" onClick={() => checkIn(picked, 'Name')}>Check in</button>
               <button type="button" className="btn btn-ghost btn-block" onClick={() => setPicked(null)}>Back to the list</button>

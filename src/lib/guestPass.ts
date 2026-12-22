@@ -7,7 +7,7 @@ const TOKEN_RE = /^[a-f0-9]{32}$/i;
 
 export const isPassCode = (value: unknown): value is string => typeof value === 'string' && TOKEN_RE.test(value);
 
-export type SavedGuest = { name: string; department?: string; table?: string; seat?: string };
+export type SavedGuest = { name: string; department?: string; table?: string };
 
 /** Earlier versions kept the pass and the guest's details on the device; this clears them. */
 export function forgetSavedPass() {

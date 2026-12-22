@@ -13,7 +13,7 @@
     "test:server": "tsx server/test.ts",
     "synth": "npm run build && cdk synth",
     "diff": "npm run build && cdk diff",
-    "deploy": "npm run build && cdk deploy --all --require-approval broadening"
+    "deploy": "npm run build && cdk deploy --all --require-approval broadening --profile imet-gala"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "3.1162.0",

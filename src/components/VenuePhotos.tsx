@@ -1,13 +1,13 @@
 import { event, type VenuePhoto } from '@/lib/event';
 import s from './home.module.css';
 
-const twice = (src: string) => src.replace(/\.(\w+)$/, '@2x.$1');
+const scaled = (src: string, n: number) => src.replace(/\.(\w+)$/, `@${n}x.$1`);
 
 function Photo({ photo, className, sizes }: { photo: VenuePhoto; className: string; sizes: string }) {
   return (
     <figure className={`${s.venuePhoto} ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photo.src} srcSet={`${photo.src} ${photo.width}w, ${twice(photo.src)} ${photo.width * 2}w`} sizes={sizes}
+      <img src={photo.src} srcSet={[1, 2, ...(photo.has3x ? [3] : [])].map((n) => `${n === 1 ? photo.src : scaled(photo.src, n)} ${photo.width * n}w`).join(', ')} sizes={sizes}
         width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
       <figcaption>
         <span className="caps">{photo.label}</span>
