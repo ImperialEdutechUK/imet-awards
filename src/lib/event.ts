@@ -11,12 +11,12 @@ export const event = {
   shortName: 'Imperial Excellence',
 
   startISO: '2027-01-09T18:00:00+05:30',
-  endISO: '2027-01-09T23:30:00+05:30',
+  endISO: '2027-01-10T00:00:00+05:30',
   // Guests not checked in at the entrance by this time are marked Absent.
   attendanceClosesISO: '2027-01-10T02:00:00+05:30',
   dayText: 'Saturday',
   dateText: '9 January 2027',
-  timeText: '6.00 pm – 11.30 pm',
+  timeText: '6.00 pm – 12.00 am',
   startText: '6.00 pm',
   timezoneText: 'Sri Lanka time (UTC+05:30)',
 
