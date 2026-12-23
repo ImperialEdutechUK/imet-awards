@@ -23,7 +23,7 @@ type Props = StackProps & { certificate: acm.ICertificate };
 const root = path.join(__dirname, '..');
 
 // Pages in the static build. Any other address without a file extension shows the not-found page.
-const PAGES = ['invite', 'ticket', 'scan', 'staff', 'staff/checkin', 'survey', '404'];
+const PAGES = ['invite', 'ticket', 'scan', 'staff', 'staff/checkin', 'survey', '404', 'chief-guest/ranjith_bandara'];
 
 /**
  * Everything is pay-per-use, so an idle event site costs close to nothing:
