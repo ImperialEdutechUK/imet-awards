@@ -63,14 +63,14 @@ export const event = {
   /** The agenda: published closer to the night. Until then the section says it is coming soon. */
   agenda: [] as { time: string; item: string }[],
 
-  /** "Your way to the ballroom", from the route card. The hotel has still to confirm it. */
+  /** "Your way to the ballroom", as confirmed with the hotel. */
   route: [
-    { icon: 'pin', heading: 'Arrive at Cinnamon Life at City of Dreams', detail: 'No. 01, Justice Akbar Mawatha, Colombo 02' },
-    { icon: 'lift', heading: 'Take the lifts to Level 22', detail: 'Follow the signs for the Celestine Ballroom' },
-    { icon: 'qr', heading: 'Check in at the reception desk', detail: 'Show your QR ticket and collect your table number' },
+    { icon: 'pin', heading: 'Arrive at Cinnamon Life at City of Dreams', detail: 'Use the main entrance on Level 2. No.\u00a001, Justice Akbar Mawatha, Colombo\u00a002' }, // \u00a0 keeps "No. 01" and "Colombo 02" on one line
+    { icon: 'lift', heading: 'Take the lift to Level 22', detail: 'Use Lift Lobby A or Lift Lobby C. Front office staff will help guide you' },
+    { icon: 'qr', heading: 'Check in outside the ballroom', detail: 'HR will scan your QR ticket at the entrance and give you your table number' },
     { icon: 'camera', heading: 'Photo wall, then the ballroom', detail: 'Doors to the Celestine Ballroom open at 6.00 pm' },
   ],
-  routeNote: 'Route to be confirmed with the hotel',
+  routeNote: '' as string, // optional small note under the route, for example while it is still to be confirmed
 
   /** The 2026 awards, in the order they appear on the awards pillar. */
   awards: [

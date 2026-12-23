@@ -59,7 +59,7 @@ export default function HomePage() {
                   </li>
                 ))}
               </ol>
-              <p className={`caps ${s.routeNote}`}>{event.routeNote}</p>
+              {event.routeNote && <p className={`caps ${s.routeNote}`}>{event.routeNote}</p>}
             </div>
           </div>
         </section>
