@@ -5,7 +5,7 @@
  *
  * public/email/invitation-template.jpg is the design with its sample name, seat label, QR, bottom
  * caption and "Imperial EduTech requests the honor of your presence at our" removed, its content
- * spread down the card and its date, time and venue set again (6.30 pm, the Celestine Ballroom).
+ * spread down the card and its date, time and venue set again (6.00 pm, the Celestine Ballroom).
  * Made by scripts/card-template.py from design/invitation-card-design.jpg.
  */
 export const CARD = {

@@ -2,7 +2,7 @@
 
 The iMET awards website at **https://awards.imet.lk**, built with **Next.js, React and TypeScript** in the event's **Crystal** look (cut crystal on black, gold Jost capitals, the white iMET mark), matching the ballroom's LED wall and printed pieces. It runs entirely on **AWS**: website on S3 + CloudFront, server code on Lambda, guest data in DynamoDB, email through Amazon SES.
 
-**The event:** Saturday, 9 January 2027, 6.30 pm – 11.30 pm (Sri Lanka time, UTC+05:30), Celestine Ballroom, Level 22, Cinnamon Life at City of Dreams, Colombo. Dress code: black, red (burgundy) and gold.
+**The event:** Saturday, 9 January 2027, 6.00 pm – 11.30 pm (Sri Lanka time, UTC+05:30), Celestine Ballroom, Level 22, Cinnamon Life at City of Dreams, Colombo. Dress code: black, red (burgundy) and gold.
 
 ## What is in the website
 

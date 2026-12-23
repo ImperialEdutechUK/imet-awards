@@ -9,7 +9,7 @@ into a blank template for every guest: public/email/invitation-template.jpg.
   - The content is spread down the card (relayout): the title and "This invitation is for" move up,
     the divider moves to sit under the guest's name, and the gaps between the parts are evened out.
   - The date, time and venue lines are set again in Cinzel, in the design's own gold and white:
-    the time is 6.30 pm and the venue names the ballroom (from EVENT_LINES below).
+    the time is 6.00 pm and the venue names the ballroom (from EVENT_LINES below).
   - server/card.ts then draws each guest's name, a rounded white plate with their QR pass below the
     venue, and a small iMET logo on the trophy's pedestal (bottom right).
 
@@ -67,7 +67,7 @@ TROPHY = (2600, 3400)         # from this row down, the column stops at this x (
 # Long lines shrink to MAX_W.
 EVENT_LINES = [
     ('2027 | SATURDAY', GOLD, 127, 2945),
-    ('09TH JAN | 6.30 PM', GOLD, 224, 3155),
+    ('09TH JAN | 6.00 PM', GOLD, 224, 3155),
     ('AT THE CELESTINE BALLROOM', WHITE, 125, 3520),
     ('LEVEL 22, CINNAMON LIFE, COLOMBO.', WHITE, 86, 3745),
 ]

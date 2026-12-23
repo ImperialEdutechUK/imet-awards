@@ -17,7 +17,7 @@ The single home of the gala: tell every invited guest where and when to be, give
 The event's own site, carrying the same Crystal artwork as the room itself (LED wall, pillars, photo backdrop, signage), so the website, emails, invitation and the ballroom read as one event.
 
 ## Operating Context
-- Event: Saturday 9 January 2027, 6.30 pm to 11.30 pm, Celestine Ballroom, Level 22, Cinnamon Life at City of Dreams, No. 01, Justice Akbar Mawatha, Colombo 02. Times are Sri Lanka time.
+- Event: Saturday 9 January 2027, 6.00 pm to 11.30 pm, Celestine Ballroom, Level 22, Cinnamon Life at City of Dreams, No. 01, Justice Akbar Mawatha, Colombo 02. Times are Sri Lanka time.
 - Route on the night: arrive at Cinnamon Life, take the lifts to Level 22, check in at the reception desk (show QR, collect table number), photo wall, then the ballroom. The hotel has still to confirm the route.
 - Dress code: the evening's colours, black, red (burgundy) and gold.
 - Emails are read in Outlook, which blocks pictures from outside senders: emails carry no pictures or web fonts.

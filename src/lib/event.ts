@@ -10,14 +10,14 @@ export const event = {
   title: { top: 'Imperial', main: 'Excellence', sub: 'Awards & Gala', year: '2026' },
   shortName: 'Imperial Excellence',
 
-  startISO: '2027-01-09T18:30:00+05:30',
+  startISO: '2027-01-09T18:00:00+05:30',
   endISO: '2027-01-09T23:30:00+05:30',
   // Guests not checked in at the entrance by this time are marked Absent.
   attendanceClosesISO: '2027-01-10T02:00:00+05:30',
   dayText: 'Saturday',
   dateText: '9 January 2027',
-  timeText: '6.30 pm – 11.30 pm',
-  startText: '6.30 pm',
+  timeText: '6.00 pm – 11.30 pm',
+  startText: '6.00 pm',
   timezoneText: 'Sri Lanka time (UTC+05:30)',
 
   ballroom: 'Celestine Ballroom',
@@ -36,7 +36,7 @@ export const event = {
   checkInNote: 'Please bring your QR ticket for check in',
 
   programme: [
-    { heading: 'Arrival and welcome', detail: 'Check in at the reception desk, then the photo wall, as the doors open at 6.30 pm.' },
+    { heading: 'Arrival and welcome', detail: 'Check in at the reception desk, then the photo wall, as the doors open at 6.00 pm.' },
     { heading: 'Recognition and awards', detail: 'The presentation of the Imperial Excellence Awards 2026.' },
     { heading: 'Dinner and celebration', detail: 'Dinner, good company and a toast to the year.' },
   ],
@@ -68,7 +68,7 @@ export const event = {
     { icon: 'pin', heading: 'Arrive at Cinnamon Life at City of Dreams', detail: 'No. 01, Justice Akbar Mawatha, Colombo 02' },
     { icon: 'lift', heading: 'Take the lifts to Level 22', detail: 'Follow the signs for the Celestine Ballroom' },
     { icon: 'qr', heading: 'Check in at the reception desk', detail: 'Show your QR ticket and collect your table number' },
-    { icon: 'camera', heading: 'Photo wall, then the ballroom', detail: 'Doors to the Celestine Ballroom open at 6.30 pm' },
+    { icon: 'camera', heading: 'Photo wall, then the ballroom', detail: 'Doors to the Celestine Ballroom open at 6.00 pm' },
   ],
   routeNote: 'Route to be confirmed with the hotel',
 

@@ -11,7 +11,7 @@ Scope: replacement world for the whole guest-facing site (home, invite, ticket, 
 Mode: Persuade (home), Operate (staff/check-in inherit tokens only).
 Audience: invited iMET staff on phones; HR on laptops.
 Job: know when/where/what to wear, find the way to the ballroom, see the 2026 awards, open the personal invitation.
-Constraints: emails pictures-free and web-font-free (tests enforce); time 6.30 pm to 11.30 pm; dress code black, red (burgundy) and gold; route "to be confirmed with the hotel".
+Constraints: emails pictures-free and web-font-free (tests enforce); time 6.00 pm to 11.30 pm; dress code black, red (burgundy) and gold; route "to be confirmed with the hotel".
 
 ## Direction contract
 
